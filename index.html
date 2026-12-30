@@ -12,17 +12,20 @@
 
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Océano">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="Deriva">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="favicon.png">
 
-  <title>Océano</title>
+  <title>Deriva</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="preload" href="v/415708cfad/main.dart.js" as="script">
   <style>
-    body { margin: 0; background: #03060D; }
+    html, body { margin: 0; background: #03060D; }
   </style>
 </head>
 <body>
-  <script src="flutter_bootstrap.js" async></script>
+  <!-- Va antes que la app a propósito: la entrada se ve mientras la app carga. -->
+  <script src="v/415708cfad/entrada/entrada.js"></script>
+  <script src="v/415708cfad/flutter_bootstrap.js" async></script>
 </body>
 </html>
