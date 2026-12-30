@@ -31,41 +31,58 @@ const vec3 AGUA=vec3(.03,.36,.80), VIVA=vec3(.30,.92,1.), MARFIL=vec3(.80,.88,.9
 float azar(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float ruido(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(azar(i),azar(i+vec2(1,0)),f.x), mix(azar(i+vec2(0,1)),azar(i+vec2(1,1)),f.x), f.y); }
-vec3 saca(vec3 c){ c=1.-exp(-c); return pow(c*(.72+.28*c), vec3(1./2.2)); }
-// Nieve marina: solo se ve donde llega la luz.
-float nieve(vec2 q, float n, float k){ q*=n; q+=vec2(t*.10*k+sin(t*.31+k)*.12, -t*.16*k); vec2 c=floor(q); float a=azar(c+k*17.);
-  vec2 d=fract(q)-.5-.34*vec2(sin(a*40.+t*.6), cos(a*70.+t*.5)); float r=.018+.045*a*a;
-  return smoothstep(r,r*.25,length(d))*step(.42,a)*(.45+.55*a); }`;
-
-// El agua, y las letras que la luz va encontrando.
-const FS_FONDO = COMUN + `
-in vec2 p; out vec4 o; uniform vec4 caja; uniform sampler2D titulo; uniform float viva[6], corte[5], golpe, prof; uniform vec2 onda;
-void main(){
-  vec2 q=eje+(p-eje)/zoom; vec2 v=(q-luz)/u; float d=length(v);
-  vec3 c=vec3(.0009,.0018,.0040)*(1.+.8*smoothstep(1.,0.,q.y/pant.y));
+vec3 saca(vec3 c){ c=1.-exp(-c); return pow(c*(.72+.28*c), vec3(1./2.2)); }`;
+const AGUA = `
+vec3 agua(vec2 q, float d, float pulso){
   float turbio=.55+.9*ruido(q/u*3.2+vec2(t*.07,-t*.05))*ruido(q/u*7.5-vec2(t*.05,t*.03));
-  float haz=brillo*(.30*exp(-d*7.5)+.050*exp(-d*2.6));
-  c+=(AGUA*.62+VIVA*.10*exp(-d*5.))*haz*turbio;
-  float pulso=onda.y*exp(-pow((d-onda.x)/(.045+.07*onda.x),2.)); c+=(AGUA*.05+VIVA*.012)*pulso*turbio;
-  float lejos=brillo*exp(-d*4.2)+pulso*.16;
-  vec2 s=(q-prof*(luz-eje))/u; c+=VIVA*(nieve(s,9.,1.)*.55+nieve(s+3.7,15.,.7)*.35)*(lejos*1.5+.010);
-  vec2 k=(q-caja.xy)/caja.zw;
-  if(k.x>0.&&k.x<1.&&k.y>0.&&k.y<1.){
-    vec2 px=vec2(1./1152.,1./454.); float b=texture(titulo,k).r;
-    vec2 g=vec2(texture(titulo,k+vec2(px.x*2.,0)).r-texture(titulo,k-vec2(px.x*2.,0)).r, texture(titulo,k+vec2(0,px.y*2.)).r-texture(titulo,k-vec2(0,px.y*2.)).r);
-    float w=max(fwidth(b),.0015), dentro=smoothstep(.5-w,.5+w,b);
-    float x=k.x*${MARCO[2]}+${MARCO[0]}, e=viva[0];
-    for(int i=0;i<5;i++) e=mix(e,viva[i+1],smoothstep(corte[i]-.012,corte[i]+.012,x));
-    // El canto coge la luz de lado, como si las letras estuvieran talladas.
-    float canto=smoothstep(.535,.505,b)*dentro, cara=max(dot(normalize(g+1e-5),normalize(luz-q+1e-4)),0.);
-    float cerca=brillo*exp(-d*d*20.-d*3.4);
-    vec3 letra=MARFIL*(cerca*2.6+e*(.62+golpe*1.6+pulso*1.5))+VIVA*(canto*(1.-cara)*(cerca*4.+e*.22)+e*.08);
-    float fuera=max(.5-b,0.);
-    c+=VIVA*e*(exp(-fuera*34.)*.10+exp(-fuera*9.)*.035)*(1.+golpe*4.+pulso*4.)*(1.-dentro);
-    c=mix(c,letra+c,dentro);
-  }
-  o=vec4(saca(c),1.);
+  vec3 c=vec3(.0009,.0018,.0040)*(1.+.8*smoothstep(1.,0.,q.y/pant.y));
+  c+=(AGUA*.62+VIVA*.10*exp(-d*5.))*brillo*(.30*exp(-d*7.5)+.050*exp(-d*2.6))*turbio;
+  return c+(AGUA*.05+VIVA*.012)*pulso*turbio; }
+float ola(float d){ return onda.y*exp(-pow((d-onda.x)/(.045+.07*onda.x),2.)); }`;
+
+// El agua es suave: se calcula a la cuarta parte y se amplía, con un grano invisible que evita los escalones.
+const FS_AGUA = COMUN + `
+in vec2 p; out vec4 o; uniform vec2 onda;` + AGUA + `
+void main(){ vec2 q=eje+(p-eje)/zoom; float d=length(q-luz)/u; o=vec4(saca(agua(q,d,ola(d))),1.); }`;
+const FS_AMPLIA = `#version 300 es
+precision highp float; in vec2 p; out vec4 o; uniform vec2 pant; uniform sampler2D foto; uniform float grano;
+void main(){ vec2 k=p/pant; k.y=1.-k.y; float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); o=texture(foto,k)+vec4(vec3((n-.5)*grano/255.),0.); }`;
+
+// Las letras que la luz va encontrando.
+const FS_LETRAS = COMUN + `
+in vec2 p; out vec4 o; uniform vec4 caja; uniform sampler2D titulo; uniform float viva[6], corte[5], golpe; uniform vec2 onda;` + AGUA + `
+void main(){
+  vec2 q=eje+(p-eje)/zoom, k=(q-caja.xy)/caja.zw; float b=texture(titulo,k).r, d=length(q-luz)/u, pulso=ola(d); vec3 c=agua(q,d,pulso);
+  vec2 px=vec2(1./1152.,1./454.);
+  vec2 g=vec2(texture(titulo,k+vec2(px.x*2.,0)).r-texture(titulo,k-vec2(px.x*2.,0)).r, texture(titulo,k+vec2(0,px.y*2.)).r-texture(titulo,k-vec2(0,px.y*2.)).r);
+  float w=max(fwidth(b),.0015), dentro=smoothstep(.5-w,.5+w,b);
+  float x=k.x*${MARCO[2]}+${MARCO[0]}, e=viva[0];
+  for(int i=0;i<5;i++) e=mix(e,viva[i+1],smoothstep(corte[i]-.012,corte[i]+.012,x));
+  // El canto coge la luz de lado, como si las letras estuvieran talladas.
+  float canto=smoothstep(.535,.505,b)*dentro, cara=max(dot(normalize(g+1e-5),normalize(luz-q+1e-4)),0.);
+  float cerca=brillo*exp(-d*d*20.-d*3.4);
+  vec3 letra=MARFIL*(cerca*2.6+e*(.62+golpe*1.6+pulso*1.5))+VIVA*(canto*(1.-cara)*(cerca*4.+e*.22)+e*.08);
+  float fuera=max(.5-b,0.);
+  c+=VIVA*e*(exp(-fuera*34.)*.10+exp(-fuera*9.)*.035)*(1.+golpe*4.+pulso*4.)*(1.-dentro);
+  o=vec4(saca(mix(c,letra+c,dentro)),1.);
 }`;
+
+// Nieve marina: solo se ve donde llega la luz. Un punto por celda de una rejilla que deriva.
+const VS_NIEVE = COMUN + `
+uniform vec2 onda, celda, corre; uniform vec4 capa; uniform float cols, prof, esc, radio, claro; flat out vec3 fondo, luce; flat out float R;
+` + AGUA + `
+void main(){
+  float n=capa.x, k=capa.y; vec2 c=celda+vec2(mod(float(gl_VertexID),cols),floor(float(gl_VertexID)/cols)); float a=azar(c+k*17.);
+  vec2 s=(c+.5+.34*vec2(sin(a*40.+t*.6),cos(a*70.+t*.5))-corre)/n-capa.z, q=s*u+prof*(luz-eje); float d=length(q-luz)/u, r=.018+.045*a*a;
+  R=r/n*u*zoom*esc; vec2 x=eje+(q-eje)*zoom; float brilla=.45+.55*a;
+  if(prof>0.){ float pulso=ola(d); luce=VIVA*brilla*capa.w*((brillo*exp(-d*4.2)+pulso*.16)*1.5+.010); fondo=agua(q,d,pulso); }
+  else { luce=VIVA*brilla*capa.w*brillo*exp(-d*4.4); fondo=vec3(0); }
+  if(radio>0.){ float f=radio*.16+14.; luce*=smoothstep(radio-f*1.6,radio,length(x-eje)); }
+  gl_PointSize=2.*R+2.; gl_Position=a<.42?vec4(2,2,0,1):vec4(x/pant*vec2(2,-2)+vec2(-1,1),0,1);
+}`;
+const FS_NIEVE = COMUN + `
+flat in vec3 fondo, luce; flat in float R; out vec4 o; uniform float suma;
+void main(){ float e=smoothstep(R,R*.25,length(gl_PointCoord-.5)*(2.*R+2.)); vec3 s=saca(fondo+luce*e)-(suma>0.?saca(fondo):vec3(0)); o=vec4(s,suma>0.?0.:max(s.g,s.b)); }`;
 
 // El pez: una malla que nada, con el relieve, el brillo y la mandíbula en una sola imagen.
 const VS_PEZ = `#version 300 es
@@ -112,7 +129,7 @@ in vec2 p; in float lado; out vec4 o;
 void main(){ float d=length(p-luz)/u; vec3 c=vec3(.34,.30,.40)*brillo*(.9*exp(-d*7.)+.10*exp(-d*2.))*(1.1-lado*lado*.8)+VIVA*brillo*.5*exp(-d*26.);
   float a=smoothstep(1.,.55,abs(lado)); o=vec4(saca(c),1.)*a; }`;
 
-// La linterna y la nieve de delante; al final, la abertura por la que asoma el globo.
+// La linterna, también a menos resolución; al final, la abertura por la que asoma el globo.
 const FS_LUZ = COMUN + `
 in vec2 p; out vec4 o; uniform float lampara, radio, claro;
 void main(){
@@ -122,7 +139,6 @@ void main(){
   float nucleo=smoothstep(1.15,.55,r), halo=.055/(r*r+.9)+.020*exp(-d*7.);
   float a=atan(v.y,v.x), rayos=.5+.5*sin(a*6.+t*.4)*sin(a*11.-t*.3); halo+=.010*rayos*exp(-d*9.);
   vec3 c=(vec3(.86,1.,1.)*nucleo*2.4+VIVA*halo*2.6)*brillo*pulso*lampara;
-  c+=VIVA*nieve(q/u+7.1,5.2,1.7)*brillo*exp(-d*4.4)*.55;
   vec3 s=saca(c); float tapa=max(s.r,max(s.g,s.b));
   o=vec4(s,tapa);
   if(radio>0.){
@@ -135,7 +151,7 @@ const FS_HUECO = `#version 300 es
 precision highp float; in vec2 p; out vec4 o; uniform vec2 eje; uniform float radio;
 void main(){ float f=radio*.16+14.; o=vec4(smoothstep(radio-f*.9,radio,length(p-eje))); }`;
 
-let g, W = 0, H = 0, esc = 1, P = {}, tex = {}, malla, vaos = {}, quieta = false;
+let g, W = 0, H = 0, esc = 1, P = {}, tex = {}, foto = {}, malla, vaos = {}, quieta = false;
 let listo = false, prisa = false, abriendo = -1, avisado = false, muerta = false;
 let reloj = 0, antes = 0, lentos = 0, vistos = 0;
 const viva = new Float32Array(6), cuelga = { x: 0, y: 0, vx: 0, vy: 0, puesta: false };
@@ -160,9 +176,9 @@ async function imagen(url) {
   const b = await createImageBitmap(await (await fetch(url)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
   const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t);
   g.texImage2D(g.TEXTURE_2D, 0, g.R8, g.RED, g.UNSIGNED_BYTE, b); b.close();
-  for (const [k, v] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v);
-  return t;
+  ajustes(); return t;
 }
+function ajustes() { for (const [k, v] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v); }
 const NX = 40, NY = 26, TRAMOS = 26;
 function geometria() {
   const v = [], i = [];
@@ -177,10 +193,18 @@ function geometria() {
   g.bindVertexArray(null);
 }
 
-function talla(w, h, dpr) {
-  W = w; H = h; esc = Math.min(dpr, 1.5, Math.sqrt(2.2e6 / (w * h)));
-  g.canvas.width = Math.round(W * esc); g.canvas.height = Math.round(H * esc); cuelga.puesta = false;
+function talla(w, h, dpr) { W = w; H = h; esc = Math.min(dpr, 2, Math.sqrt(2.6e6 / (w * h))); cuelga.puesta = false; ajusta(); }
+function ajusta() {
+  g.canvas.width = Math.round(W * esc); g.canvas.height = Math.round(H * esc);
+  foto.agua = lamina(foto.agua, 4, g.RGB10_A2, g.UNSIGNED_INT_2_10_10_10_REV); foto.luz = lamina(foto.luz, esc > 1.4 ? 3 : 2, g.RGBA8, g.UNSIGNED_BYTE);
 }
+function lamina(l, entre, formato, tipo) { // donde se dibuja lo suave, más pequeño
+  l = l || { t: g.createTexture(), f: g.createFramebuffer() }; l.w = Math.ceil(g.canvas.width / entre); l.h = Math.ceil(g.canvas.height / entre);
+  g.bindTexture(g.TEXTURE_2D, l.t); g.texImage2D(g.TEXTURE_2D, 0, formato, l.w, l.h, 0, g.RGBA, tipo, null); ajustes();
+  g.bindFramebuffer(g.FRAMEBUFFER, l.f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, l.t, 0); g.bindFramebuffer(g.FRAMEBUFFER, null);
+  return l;
+}
+function en(l) { g.bindFramebuffer(g.FRAMEBUFFER, l ? l.f : null); g.viewport(0, 0, l ? l.w : g.canvas.width, l ? l.h : g.canvas.height); }
 
 function ruta(s) {
   const n = RUTA.length; if (s >= RUTA[n - 1][0]) return RUTA[n - 1].slice(1); let i = 0; while (s > RUTA[i + 1][0]) i++;
@@ -195,11 +219,12 @@ function fija(p, v) { g.useProgram(p); for (const k in v) { const l = p.u[k]; if
 
 function paso(ahora) {
   if (muerta) return;
+  if (colgada && abriendo < 0 && ahora - antes < 12) return siguiente(); // en reposo bastan 60 por segundo, y la app lo agradece
   const real = antes ? (ahora - antes) / 1000 : 0.016; antes = ahora;
   if (g.isContextLost()) return postMessage('falla: contexto perdido');
   const dt = Math.min(real, 0.1); // tras un parón se sigue donde estaba, sin saltos
   reloj += dt * (prisa && abriendo < 0 ? 1.9 : 1);
-  if (real > 0.024 && real < 1) lentos++; if (++vistos === 45) { if (lentos > 26 && esc > 0.7) { esc *= 0.75; g.canvas.width = Math.round(W * esc); g.canvas.height = Math.round(H * esc); } vistos = lentos = 0; }
+  if (real > 0.024 && real < 0.12) lentos++; if (++vistos === 20) { if (lentos > 13 && esc > 0.7) { esc *= 0.75; ajusta(); } vistos = lentos = 0; } // va justa de forma sostenida: menos píxeles
 
   const u = Math.min(W * 0.76, H * 0.95, 560), x0 = W / 2 - u / 2,
     y0 = Math.max(H * (H > W ? 0.54 : 0.56) - (ALTO * u) / 2 + u * 0.06, u * 0.6 + 8); // que quepa la caña
@@ -248,11 +273,23 @@ function paso(ahora) {
   const lat = colgada && !quieta && abriendo < 0 ? (s - colgada - 0.9) / 1.7 : -1, onda = lat > 0 ? [(lat % 1) * 1.15, 1 - suave(0.45, 1, lat % 1)] : [0, 0];
   if (lat > 0) brillo *= 1 + 0.45 * Math.exp(-Math.pow((lat % 1) * 1.7 / 0.16, 2)) + (lat > 0.8 ? 0.45 * Math.exp(-Math.pow((1 - (lat % 1)) * 1.7 / 0.10, 2)) : 0);
 
-  g.viewport(0, 0, g.canvas.width, g.canvas.height);
-  const T = quieta ? 3 : reloj, base = { pant: [W, H], luz, eje: D, t: T, u, brillo, zoom };
-  g.disable(g.BLEND); g.bindVertexArray(vaos.nada); g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, tex.titulo);
-  fija(P.fondo, { ...base, caja, viva, corte: CORTES, golpe, onda, prof: 0.06 }); g.drawArrays(g.TRIANGLES, 0, 3);
-  g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+  const T = quieta ? 3 : reloj, base = { pant: [W, H], luz, eje: D, t: T, u, brillo, zoom, onda, radio };
+  const todo = (p, v) => { fija(p, v); g.drawArrays(g.TRIANGLES, 0, 3); }, mira = (t) => g.bindTexture(g.TEXTURE_2D, t);
+  g.disable(g.BLEND); g.bindVertexArray(vaos.nada); g.activeTexture(g.TEXTURE0);
+  en(foto.agua); todo(P.agua, base);
+  en(foto.luz); todo(P.luz, { ...base, lampara: 1, claro });
+  en(null); mira(foto.agua.t); todo(P.amplia, { pant: [W, H], grano: 1 });
+  // Las letras, solo en su caja.
+  const cx = (x) => (D[0] + (x - D[0]) * zoom) * esc, cy = (y) => (H - D[1] - (y - D[1]) * zoom) * esc, izq = Math.floor(cx(caja[0])), aba = Math.floor(cy(caja[1] + caja[3]));
+  g.enable(g.SCISSOR_TEST); g.scissor(izq, aba, Math.ceil(cx(caja[0] + caja[2])) - izq, Math.ceil(cy(caja[1])) - aba);
+  mira(tex.titulo); todo(P.letras, { ...base, caja, viva, corte: CORTES, golpe }); g.disable(g.SCISSOR_TEST);
+  const nieve = (n, k, mas, peso, prof) => {
+    const corre = [T * 0.10 * k + Math.sin(T * 0.31 + k) * 0.12, -T * 0.16 * k], celda = [], fin = [];
+    for (const [i, L] of [[0, W], [1, H]]) { const v = [0, L].map((x) => ((D[i] + (x - D[i]) / zoom - prof * (luz[i] - D[i])) / u + mas) * n + corre[i]); celda[i] = Math.floor(v[0]) - 1; fin[i] = Math.floor(v[1]) + 1; }
+    const cols = fin[0] - celda[0] + 1; fija(P.nieve, { ...base, celda, corre, capa: [n, k, mas, peso], cols, prof, esc, suma: prof ? 1 : 0 }); g.drawArrays(g.POINTS, 0, cols * (fin[1] - celda[1] + 1));
+  };
+  g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE); nieve(9, 1, 0, 0.55, 0.06); nieve(15, 0.7, 3.7, 0.35, 0.06);
+  g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
   if (tex.pez) {
     // La luz, en el sistema del pez: gira y nada con él.
     const rx = (luz[0] - sitio[0]) / ancho, ry = (luz[1] - sitio[1]) / ancho, cebo = [rx * cs + ry * sn + CENTRO[0], -rx * sn + ry * cs + CENTRO[1], CERCA];
@@ -270,9 +307,9 @@ function paso(ahora) {
     g.bindVertexArray(vaos.cana); g.bindBuffer(g.ARRAY_BUFFER, vaos.datos); g.bufferSubData(g.ARRAY_BUFFER, 0, v); fija(P.cana, base); g.drawArrays(g.TRIANGLE_STRIP, 0, (TRAMOS + 1) * 2);
   }
   g.bindVertexArray(vaos.nada);
-  if (radio > 0) { g.blendFunc(g.ZERO, g.SRC_ALPHA); fija(P.hueco, { pant: [W, H], eje: D, radio }); g.drawArrays(g.TRIANGLES, 0, 3); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); }
-  fija(P.luz, { ...base, lampara: 1, radio, claro }); g.drawArrays(g.TRIANGLES, 0, 3);
-  if (velo < 1) { g.blendFunc(g.ZERO, g.CONSTANT_ALPHA); g.blendColor(0, 0, 0, velo); fija(P.hueco, { pant: [W, H], eje: D, radio: 1 }); g.drawArrays(g.TRIANGLES, 0, 3); }
+  if (radio > 0) { g.blendFunc(g.ZERO, g.SRC_ALPHA); todo(P.hueco, base); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); }
+  nieve(5.2, 1.7, 7.1, 0.55, 0); mira(foto.luz.t); todo(P.amplia, { pant: [W, H], grano: 0 });
+  if (velo < 1) { g.blendFunc(g.ZERO, g.CONSTANT_ALPHA); g.blendColor(0, 0, 0, velo); todo(P.hueco, { ...base, radio: 1 }); }
   siguiente();
 }
 const siguiente = () => (self.requestAnimationFrame ? requestAnimationFrame(paso) : setTimeout(() => paso(performance.now()), 16));
@@ -283,7 +320,7 @@ onmessage = async ({ data }) => {
       quieta = data.quieta;
       g = data.lienzo.getContext('webgl2', { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true });
       if (!g) throw Error('sin WebGL2');
-      P = { fondo: programa(VS_TODO, FS_FONDO), luz: programa(VS_TODO, FS_LUZ), hueco: programa(VS_TODO, FS_HUECO), pez: programa(VS_PEZ, FS_PEZ), cana: programa(VS_CANA, FS_CANA) };
+      P = { agua: programa(VS_TODO, FS_AGUA), amplia: programa(VS_TODO, FS_AMPLIA), letras: programa(VS_TODO, FS_LETRAS), nieve: programa(VS_NIEVE, FS_NIEVE), luz: programa(VS_TODO, FS_LUZ), hueco: programa(VS_TODO, FS_HUECO), pez: programa(VS_PEZ, FS_PEZ), cana: programa(VS_CANA, FS_CANA) };
       g.pixelStorei(g.UNPACK_ALIGNMENT, 1); geometria(); talla(data.w, data.h, data.dpr);
       const pez = imagen('pez.webp').then((t) => { tex.pez = t; }, () => {}); // sin pez queda la linterna, que ya cuenta la historia
       tex.titulo = await imagen('titulo.webp'); if (quieta) await pez;

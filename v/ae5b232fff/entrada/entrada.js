@@ -3,10 +3,12 @@
 (() => {
   const yo = document.currentScript.src, aqui = (f) => new URL(f, yo);
   const cerrojo = () => { let abrir; const promesa = new Promise((r) => { abrir = r; }); return [promesa, abrir]; };
-  const [globo, globoYa] = cerrojo(), [agua, aguaYa] = cerrojo(), [abre, abreYa] = cerrojo();
+  const [sale, saleYa] = cerrojo(), [globo, globoYa] = cerrojo(), [agua, aguaYa] = cerrojo(), [abre, abreYa] = cerrojo();
+  const quieta = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let pintor, listo = false, abierta = false, tarde;
 
   window.deriva = {
+    sale, // el pez ya está en pantalla, o no va a estarlo: la app puede arrancar
     globo, // el efecto del globo está preparado, o no va a estarlo
     agua, // los de la inmersión y la bajada, igual
     abre, // la luz empieza a abrirse sobre el globo
@@ -28,12 +30,19 @@
   // --- Los efectos pesados del globo, en segundo plano. Solo en Chromium: es donde se ha comprobado que la app los
   // encuentra hechos; en otro navegador se compilarían dos veces.
   const sinEfectos = () => { globoYa(); aguaYa(); };
-  try {
-    if (!chromium) throw 0;
-    const w = new Worker(aqui('efectos.js')), callado = setTimeout(sinEfectos, 5000);
-    w.onmessage = ({ data }) => { clearTimeout(callado); if (data === 'globo') globoYa(); else sinEfectos(); };
-    w.onerror = sinEfectos;
-  } catch { sinEfectos(); }
+  sale.then(() => {
+    // La app monta el globo algo después de saberlo, y eso para la gráfica un instante: que pille al pez ya quieto.
+    const sinPrisa = performance.now() + (quieta ? 0 : 1900);
+    try {
+      if (!chromium) throw 0;
+      const w = new Worker(aqui('efectos.js')); let callado = setTimeout(sinEfectos, 5000); // si no llega, sin él
+      w.onmessage = ({ data }) => {
+        clearTimeout(callado); if (data === 'todo') aguaYa(); else callado = setTimeout(sinEfectos, 12000); // compilando: merece la pena esperar
+        if (data !== 'compila') setTimeout(globoYa, sinPrisa - performance.now());
+      };
+      w.onerror = sinEfectos;
+    } catch { setTimeout(sinEfectos, sinPrisa - performance.now()); } // los compilará la app, de golpe: con el pez quieto
+  });
 
   // --- La capa que tapa la app hasta que se abre.
   const capa = document.createElement('div'), lienzo = document.createElement('canvas'), aviso = document.createElement('p');
@@ -61,7 +70,7 @@
   }
   function quita() { abrir(); removeEventListener('resize', cambia); capa.remove(); pintor?.terminate(); pintor = null; }
 
-  function rinde() { pintor?.terminate(); pintor = null; sencilla(); }
+  function rinde() { saleYa(); pintor?.terminate(); pintor = null; sencilla(); }
 
   // Sin lienzo en otro hilo o sin WebGL 2 no hay pez: el nombre, y un fundido.
   let nombre;
@@ -76,10 +85,11 @@
   try {
     const fuera = lienzo.transferControlToOffscreen(), w = new Worker(aqui('pintor.js'));
     pintor = w;
-    const mudo = setTimeout(rinde, 4000); // le falta algo que no llega: mejor el nombre que la pantalla negra
+    const mudo = setTimeout(rinde, 5000); // le falta algo que no llega: mejor el nombre que la pantalla negra
+    setTimeout(saleYa, 2500); // la app no espera más por él
     const falla = () => { clearTimeout(mudo); if (abierta) quita(); else rinde(); };
-    w.onmessage = ({ data }) => { clearTimeout(mudo); if (data === 'abre') abrir(); else if (data === 'fin') quita(); else if (String(data).startsWith('falla')) falla(); };
+    w.onmessage = ({ data }) => { clearTimeout(mudo); saleYa(); if (data === 'abre') abrir(); else if (data === 'fin') quita(); else if (String(data).startsWith('falla')) falla(); };
     w.onerror = falla;
-    w.postMessage({ lienzo: fuera, quieta: matchMedia('(prefers-reduced-motion: reduce)').matches, ...mide() }, [fuera]);
-  } catch { pintor = null; sencilla(); }
+    w.postMessage({ lienzo: fuera, quieta, ...mide() }, [fuera]);
+  } catch { rinde(); }
 })();
