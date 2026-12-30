@@ -18,14 +18,17 @@
 
   <title>Deriva</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="preload" href="v/415708cfad/main.dart.js" as="script">
+  <link rel="preload" href="v/8d321dd1bf/main.dart.js" as="script">
   <style>
     html, body { margin: 0; background: #03060D; }
   </style>
 </head>
 <body>
   <!-- Va antes que la app a propósito: la entrada se ve mientras la app carga. -->
-  <script src="v/415708cfad/entrada/entrada.js"></script>
-  <script src="v/415708cfad/flutter_bootstrap.js" async></script>
+  <script src="v/8d321dd1bf/entrada/entrada.js"></script>
+  <script>
+    // La app espera a que el pez esté en pantalla: arrancando los dos a la vez, en un equipo modesto tardaba en salir.
+    Promise.resolve(window.deriva?.sale).then(() => document.body.append(Object.assign(document.createElement('script'), { src: "v/8d321dd1bf/flutter_bootstrap.js" })));
+  </script>
 </body>
 </html>
