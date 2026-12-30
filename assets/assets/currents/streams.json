@@ -1,0 +1,650 @@
+{
+ "speedSource": "https://erddap.aoml.noaa.gov/gdp/erddap/info/drifter_monthlymeans/index.html",
+ "rivers": {
+  "sv": 1.18,
+  "source": "https://doi.org/10.1175/1525-7541(2002)003%3C0660:EOFDFC%3E2.0.CO;2"
+ },
+ "walk": {
+  "kmh": 5,
+  "source": "https://en.wikipedia.org/wiki/Preferred_walking_speed"
+ },
+ "currents": [
+  {
+   "id": "golfo",
+   "name": "Corriente del Golfo",
+   "temperature": "warm",
+   "gyre": "atlantico-norte",
+   "axis": [[25.5, -79.9], [27.51, -79.62], [29.48, -79.96], [31.5, -79.2], [32.73, -76.98], [34.33, -75.38], [35.71, -74.1], [37.11, -72.07], [37.88, -68.96], [38.05, -65.96], [39.07, -62.08], [39.79, -58.13], [39.51, -53.88], [39.31, -50.83]],
+   "speed": {
+    "ms": 0.84,
+    "period": "media anual",
+    "core": {
+     "text": "En su núcleo, 6,4 km/h de media y un máximo habitual de unos 9 km/h en superficie",
+     "source": "https://oceanservice.noaa.gov/facts/gulfstreamspeed.html"
+    }
+   },
+   "transport": {
+    "text": "De unos 30 Sv frente a Florida a un máximo de 150 Sv hacia 55° O",
+    "source": "https://web.archive.org/web/20201127012951/https://oceancurrents.rsmas.miami.edu/atlantic/gulf-stream.html",
+    "min": 30,
+    "max": 150
+   },
+   "facts": [
+    {
+     "text": "En 1769, Benjamin Franklin publicó un mapa de esta corriente con la ayuda de su primo, un capitán ballenero.",
+     "source": "https://en.wikipedia.org/wiki/Gulf_Stream"
+    },
+    {
+     "text": "Va entre 5 y 15 °C más caliente que el agua vecina. El IPCC no espera que llegue a pararse.",
+     "source": "https://www.ipcc.ch/report/ar6/wg1/downloads/faqs/IPCC_AR6_WGI_FAQ_Chapter_09.pdf"
+    }
+   ]
+  },
+  {
+   "id": "atlantico-norte",
+   "name": "Corriente del Atlántico Norte",
+   "temperature": "warm",
+   "gyre": "atlantico-norte",
+   "axis": [[41.32, -49.75], [42.52, -46.6], [45.76, -43.39], [48.88, -42.04], [50.33, -40.27], [50.54, -35.5], [51.89, -30.64], [53.71, -25.74], [55.16, -19.11], [56.89, -12.74], [58.66, -8.02], [60.28, -4.48]],
+   "speed": {
+    "ms": 0.19,
+    "period": "media anual",
+    "core": {
+     "text": "En su frente más rápido, cerca de 3,6 km/h de media",
+     "source": "https://doi.org/10.1029/96RG02214"
+    }
+   },
+   "transport": {
+    "text": "Más de 40 Sv en el sur y unos 20 Sv al cruzar la dorsal atlántica",
+    "source": "https://doi.org/10.1029/96RG02214",
+    "min": 20,
+    "max": 40
+   },
+   "facts": [
+    {
+     "text": "Prolonga la corriente del Golfo hacia Europa. Una de sus ramas gira al norte y lleva agua templada hasta Noruega.",
+     "source": "https://web.archive.org/web/20210618104227/https://oceancurrents.rsmas.miami.edu/atlantic/norwegian.html"
+    },
+    {
+     "text": "Tras 21 años de medidas, su caudal medio es de 27 millones de metros cúbicos por segundo.",
+     "source": "https://doi.org/10.1002/2014JC010662"
+    }
+   ]
+  },
+  {
+   "id": "kuroshio",
+   "name": "Corriente de Kuroshio",
+   "temperature": "warm",
+   "gyre": "pacifico-norte",
+   "axis": [[18.0, 122.6], [19.89, 121.59], [22.01, 121.18], [24.5, 122.3], [26.0, 125.0], [28.37, 127.11], [30.12, 129.19], [30.12, 131.56], [32.32, 133.22], [33.1, 135.96], [33.21, 138.54], [34.59, 140.44], [35.88, 142.87], [35.8, 147.0], [35.8, 152.04]],
+   "speed": {
+    "ms": 0.7,
+    "period": "media anual"
+   },
+   "transport": {
+    "text": "42 Sv de media al sur de Japón, sin contar los remolinos locales",
+    "source": "https://doi.org/10.1029/2000GL011796",
+    "min": 42,
+    "max": 42
+   },
+   "facts": [
+    {
+     "text": "Su nombre significa «corriente negra» en japonés.",
+     "source": "https://en.wikipedia.org/wiki/Kuroshio_Current"
+    },
+    {
+     "text": "Transporta larvas de coral desde los arrecifes del sur hasta los de las islas Ryukyu, en Japón.",
+     "source": "https://en.wikipedia.org/wiki/Kuroshio_Current"
+    }
+   ]
+  },
+  {
+   "id": "oyashio",
+   "name": "Corriente de Oyashio",
+   "temperature": "cold",
+   "axis": [[55.13, 163.03], [52.88, 160.77], [51.06, 158.37], [49.06, 155.88], [46.87, 153.72], [45.45, 150.24], [43.63, 147.2], [42.74, 144.39], [41.36, 143.17]],
+   "speed": {
+    "ms": 0.23,
+    "period": "media anual",
+    "core": {
+     "text": "Hasta unos 1,4 km/h junto a la costa",
+     "source": "https://doi.org/10.1175/2010JPO4307.1"
+    }
+   },
+   "transport": {
+    "text": "10,1 Sv frente a Hokkaido, en las capas intermedias medidas en junio de 1998",
+    "source": "https://doi.org/10.1029/1999JC000154",
+    "min": 10.1,
+    "max": 10.1
+   },
+   "facts": [
+    {
+     "text": "Su nombre significa «corriente madre»: su agua, cargada de nutrientes, alimenta una de las pesquerías más ricas del mundo.",
+     "source": "https://en.wikipedia.org/wiki/Oyashio_Current"
+    },
+    {
+     "text": "Frente a Japón choca con la cálida Kuroshio, y juntas siguen hacia el este por el Pacífico Norte.",
+     "source": "https://en.wikipedia.org/wiki/Oyashio_Current"
+    }
+   ]
+  },
+  {
+   "id": "circumpolar",
+   "name": "Corriente Circumpolar Antártica",
+   "temperature": "cold",
+   "axis": [[-56.38, -68.0], [-55.1, -62.0], [-49.93, -54.28], [-48.27, -42.32], [-47.12, -25.0], [-49.5, -10.0], [-49.07, 4.81], [-42.51, 34.75], [-43.01, 50.25], [-46.57, 80.17], [-46.53, 95.57], [-49.53, 130.65], [-51.59, 146.16], [-54.7, 161.81], [-62.53, 174.35], [-62.12, -168.91], [-57.11, -149.77], [-55.19, -129.99], [-58.24, -110.31], [-58.62, -74.93]],
+   "speed": {
+    "ms": 0.26,
+    "period": "media anual",
+    "core": {
+     "text": "Unos 1,4 km/h en sus frentes; menos de 0,7 km/h entre ellos",
+     "source": "https://web.archive.org/web/20210211162648/https://oceancurrents.rsmas.miami.edu/southern/antarctic-cp.html"
+    }
+   },
+   "transport": {
+    "text": "173 Sv en el paso de Drake (2007-2011)",
+    "source": "https://doi.org/10.1002/2016GL070319",
+    "min": 173.3,
+    "max": 173.3
+   },
+   "facts": [
+    {
+     "text": "Es la única corriente que da la vuelta completa al planeta.",
+     "source": "https://web.archive.org/web/20210211162648/https://oceancurrents.rsmas.miami.edu/southern/antarctic-cp.html"
+    },
+    {
+     "text": "Al aislar la Antártida, pudo ayudar a que se cubriera de hielo, según muchos investigadores.",
+     "source": "https://en.wikipedia.org/wiki/Antarctic_Circumpolar_Current"
+    }
+   ]
+  },
+  {
+   "id": "humboldt",
+   "name": "Corriente de Humboldt",
+   "temperature": "cold",
+   "gyre": "pacifico-sur",
+   "axis": [[-42.17, -74.76], [-38.14, -74.07], [-34.09, -73.33], [-30.04, -73.07], [-25.98, -73.42], [-22.13, -73.59], [-18.1, -75.17], [-14.66, -77.04], [-10.54, -79.9], [-7.86, -82.87], [-6.78, -86.52]],
+   "speed": {
+    "ms": 0.09,
+    "period": "media anual"
+   },
+   "transport": null,
+   "facts": [
+    {
+     "text": "Enfría el aire de la costa y es, en gran parte, la razón de que el desierto de Atacama sea tan seco.",
+     "source": "https://en.wikipedia.org/wiki/Humboldt_Current"
+    },
+    {
+     "text": "Sus aguas frías ayudan a que haya pingüinos en las Galápagos, los únicos que viven al norte del ecuador.",
+     "source": "https://en.wikipedia.org/wiki/Gal%C3%A1pagos_penguin"
+    }
+   ]
+  },
+  {
+   "id": "california",
+   "name": "Corriente de California",
+   "temperature": "cold",
+   "gyre": "pacifico-norte",
+   "axis": [[47.12, -127.2], [44.18, -124.93], [41.19, -125.03], [38.34, -124.89], [35.0, -124.0], [31.78, -121.86], [29.33, -118.48], [26.22, -116.16], [23.28, -114.83], [21.18, -113.5]],
+   "speed": {
+    "ms": 0.08,
+    "period": "media anual",
+    "core": {
+     "text": "Entre 0,2 y 0,4 km/h; hasta 0,9 km/h en su núcleo",
+     "source": "https://web.archive.org/web/20190826012055/https://montereybay.noaa.gov/sitechar/phys21.html"
+    }
+   },
+   "transport": null,
+   "facts": [
+    {
+     "text": "Es ancha, poco profunda y lenta: unos 1.000 kilómetros de lado a lado y 500 metros de profundidad.",
+     "source": "https://data-croco.ifremer.fr/papers/marchesiello_jpo2003.pdf"
+    },
+    {
+     "text": "Al llegar a Baja California gira poco a poco hacia el oeste y alimenta la corriente Ecuatorial del Norte.",
+     "source": "https://www.pmel.noaa.gov/pubs/outstand/kess2580/eastern.shtml"
+    }
+   ]
+  },
+  {
+   "id": "canarias",
+   "name": "Corriente de Canarias",
+   "temperature": "cold",
+   "gyre": "atlantico-norte",
+   "axis": [[35.2, -11.3], [33.04, -10.81], [30.61, -11.23], [28.47, -13.21], [26.85, -15.57], [24.94, -17.08], [22.81, -17.8], [20.83, -18.64], [19.07, -20.61]],
+   "speed": {
+    "ms": 0.15,
+    "period": "media anual",
+    "core": {
+     "text": "Entre 0,4 y 1,1 km/h",
+     "source": "https://web.archive.org/web/20210129084208/https://oceancurrents.rsmas.miami.edu/atlantic/canary.html"
+    }
+   },
+   "transport": {
+    "text": "Unos 3 Sv hacia el sur",
+    "source": "https://doi.org/10.1029/2010JC006665",
+    "min": 3,
+    "max": 3
+   },
+   "facts": [
+    {
+     "text": "Es ancha, de unos 1.000 kilómetros, y baja hacia el ecuador durante todo el año.",
+     "source": "https://web.archive.org/web/20210129084208/https://oceancurrents.rsmas.miami.edu/atlantic/canary.html"
+    },
+    {
+     "text": "Refresca Canarias y la costa africana gran parte del año, y contribuye a que esa costa sea desierto.",
+     "source": "https://en.wikipedia.org/wiki/Canary_Current"
+    }
+   ]
+  },
+  {
+   "id": "benguela",
+   "name": "Corriente de Benguela",
+   "temperature": "cold",
+   "gyre": "atlantico-sur",
+   "axis": [[-33.84, 17.72], [-31.34, 15.68], [-29.35, 14.16], [-27.42, 12.49], [-25.91, 10.13], [-24.22, 7.77], [-22.68, 4.87], [-20.91, 2.17]],
+   "speed": {
+    "ms": 0.14,
+    "period": "media anual"
+   },
+   "transport": {
+    "text": "Entre 13 y 21 Sv, según el estudio",
+    "source": "https://web.archive.org/web/20201114003743/https://oceancurrents.rsmas.miami.edu/atlantic/benguela.html",
+    "min": 13,
+    "max": 21
+   },
+   "facts": [
+    {
+     "text": "El viento aparta el agua de la costa y sube otra, fría y llena de nutrientes, que alimenta mucha vida.",
+     "source": "https://web.archive.org/web/20201114003743/https://oceancurrents.rsmas.miami.edu/atlantic/benguela.html"
+    },
+    {
+     "text": "Más o menos una vez por década la invade agua cálida: es «El Niño de Benguela».",
+     "source": "https://en.wikipedia.org/wiki/Benguela_Current"
+    }
+   ]
+  },
+  {
+   "id": "brasil",
+   "name": "Corriente de Brasil",
+   "temperature": "warm",
+   "gyre": "atlantico-sur",
+   "axis": [[-12.2, -36.23], [-14.92, -38.41], [-17.9, -38.41], [-21.0, -39.7], [-23.65, -41.35], [-25.43, -45.07], [-28.11, -46.81], [-31.43, -48.51], [-34.26, -50.98], [-36.6, -53.08], [-38.26, -53.51]],
+   "speed": {
+    "ms": 0.24,
+    "period": "media anual",
+    "core": {
+     "text": "Hasta 2 km/h donde choca con la de las Malvinas",
+     "source": "https://web.archive.org/web/20200803193914/https://oceancurrents.rsmas.miami.edu/atlantic/brazil.html"
+    }
+   },
+   "transport": {
+    "text": "De unos 5-6,5 Sv a 20° S a 19-22 Sv a 38° S",
+    "source": "https://web.archive.org/web/20200803193914/https://oceancurrents.rsmas.miami.edu/atlantic/brazil.html",
+    "min": 5,
+    "max": 22
+   },
+   "facts": [
+    {
+     "text": "Es la hermana débil de la corriente del Golfo: menos profunda y con menos fuerza.",
+     "source": "https://en.wikipedia.org/wiki/Brazil_Current"
+    },
+    {
+     "text": "Frente a Argentina se encuentra con la corriente de las Malvinas, que sube desde el sur.",
+     "source": "https://en.wikipedia.org/wiki/Brazil_Current"
+    }
+   ]
+  },
+  {
+   "id": "labrador",
+   "name": "Corriente del Labrador",
+   "temperature": "cold",
+   "axis": [[60.34, -61.27], [58.19, -59.75], [56.06, -57.39], [54.75, -53.57], [52.63, -51.13], [49.87, -50.05], [47.7, -47.2], [45.59, -48.35], [43.5, -49.5]],
+   "speed": {
+    "ms": 0.32,
+    "period": "media anual",
+    "core": {
+     "text": "Unos 1,7 km/h medidos a 110 m de profundidad",
+     "source": "https://web.archive.org/web/20210417041120/https://oceancurrents.rsmas.miami.edu/atlantic/labrador.html"
+    }
+   },
+   "transport": {
+    "text": "Unos 16 Sv en el talud y 3 Sv en la plataforma; otros estudios dan cerca de 4 Sv",
+    "source": "https://web.archive.org/web/20210417041120/https://oceancurrents.rsmas.miami.edu/atlantic/labrador.html",
+    "min": 4,
+    "max": 19
+   },
+   "facts": [
+    {
+     "text": "Arrastra icebergs hacia el sur. Tras el hundimiento del Titanic se creó una patrulla internacional para vigilarlos.",
+     "source": "https://en.wikipedia.org/wiki/International_Ice_Patrol"
+    },
+    {
+     "text": "Al encontrarse con la corriente del Golfo se forman nieblas densas y uno de los caladeros más ricos del mundo.",
+     "source": "https://en.wikipedia.org/wiki/Labrador_Current"
+    }
+   ]
+  },
+  {
+   "id": "australia-oriental",
+   "name": "Corriente de Australia Oriental",
+   "temperature": "warm",
+   "gyre": "pacifico-sur",
+   "axis": [[-21.01, 153.14], [-23.48, 153.66], [-26.0, 153.9], [-28.02, 154.07], [-30.08, 153.82], [-32.07, 153.15], [-34.03, 151.88], [-35.95, 150.72], [-37.54, 150.58]],
+   "speed": {
+    "ms": 0.54,
+    "period": "media anual",
+    "core": {
+     "text": "Hasta 3,2 km/h hacia 30° S",
+     "source": "https://en.wikipedia.org/wiki/East_Australian_Current"
+    }
+   },
+   "transport": {
+    "text": "22 Sv hacia el sur frente a Brisbane (2012-2013)",
+    "source": "https://doi.org/10.1175/JPO-D-15-0052.1",
+    "min": 22.1,
+    "max": 22.1
+   },
+   "facts": [
+    {
+     "text": "Es la «autopista» de las tortugas en Buscando a Nemo. De verdad lleva fauna tropical hacia el sur.",
+     "source": "https://en.wikipedia.org/wiki/East_Australian_Current"
+    },
+    {
+     "text": "El IPCC prevé que su prolongación hacia el sur se intensifique este siglo, con confianza media.",
+     "source": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/"
+    }
+   ]
+  },
+  {
+   "id": "agulhas",
+   "name": "Corriente de las Agujas",
+   "temperature": "warm",
+   "gyre": "indico",
+   "axis": [[-27.03, 33.39], [-28.91, 32.23], [-31.05, 30.68], [-32.44, 29.13], [-34.22, 27.17], [-35.22, 24.67], [-36.64, 22.14], [-38.33, 20.16]],
+   "speed": {
+    "ms": 0.97,
+    "period": "media anual",
+    "core": {
+     "text": "Hasta 6,5 km/h en su núcleo",
+     "source": "https://doi.org/10.1175/JPO-D-14-0119.1"
+    }
+   },
+   "transport": {
+    "text": "Entre 77 y 84 Sv a 34° S, según cómo se mida",
+    "source": "https://doi.org/10.1175/JPO-D-14-0119.1",
+    "min": 77,
+    "max": 84
+   },
+   "facts": [
+    {
+     "text": "Al sur de África da media vuelta y suelta remolinos de unos 320 kilómetros con agua cálida del Índico.",
+     "source": "https://web.archive.org/web/20210423120704/https://oceancurrents.rsmas.miami.edu/atlantic/agulhas.html"
+    },
+    {
+     "text": "En su zona, las olas gigantes dañaron o hundieron unos 30 barcos grandes entre 1981 y 1991.",
+     "source": "https://en.wikipedia.org/wiki/Agulhas_Current"
+    }
+   ]
+  },
+  {
+   "id": "ecuatorial-norte",
+   "name": "Corriente Ecuatorial del Norte",
+   "sea": "Pacífico",
+   "temperature": "warm",
+   "gyre": "pacifico-norte",
+   "axis": [[12.75, -117.89], [12.25, -129.94], [11.25, -144.97], [11.0, -160.0], [10.75, -175.0], [10.75, 170.0], [11.0, 154.98], [10.75, 141.93], [11.0, 129.91]],
+   "speed": {
+    "ms": 0.22,
+    "period": "media anual"
+   },
+   "transport": null,
+   "facts": [
+    {
+     "text": "Cruza el Pacífico hacia el oeste, empujada por el viento.",
+     "source": "https://en.wikipedia.org/wiki/North_Equatorial_Current"
+    },
+    {
+     "text": "La anguila japonesa nada miles de kilómetros para criar junto a ella, al oeste de las islas Marianas.",
+     "source": "https://en.wikipedia.org/wiki/Japanese_eel"
+    }
+   ]
+  },
+  {
+   "id": "ecuatorial-sur",
+   "name": "Corriente Ecuatorial del Sur",
+   "sea": "Pacífico",
+   "temperature": "warm",
+   "gyre": "pacifico-sur",
+   "axis": [[-3.25, -91.97], [-4.5, -104.97], [-4.25, -119.98], [-4.25, -134.97], [-3.5, -150.02], [-2.75, -165.06], [-3.25, 179.97], [-3.25, 165.0]],
+   "speed": {
+    "ms": 0.33,
+    "period": "media anual"
+   },
+   "transport": null,
+   "facts": [
+    {
+     "text": "En 1947, la balsa Kon-Tiki salió de Perú y derivó 101 días y unos 6.900 kilómetros hasta la Polinesia.",
+     "source": "https://en.wikipedia.org/wiki/Kon-Tiki_expedition"
+    },
+    {
+     "text": "Los alisios empujan agua cálida hacia Asia. En El Niño aflojan, y esa agua vuelve hacia América.",
+     "source": "https://oceanservice.noaa.gov/facts/ninonina.html"
+    }
+   ]
+  },
+  {
+   "id": "contracorriente",
+   "name": "Contracorriente Ecuatorial del Norte",
+   "sea": "Pacífico",
+   "temperature": "warm",
+   "axis": [[4.62, 135.0], [4.63, 145.01], [4.94, 157.02], [5.25, 170.01], [6.0, -175.0], [6.69, -160.01], [7.0, -145.0], [7.37, -129.99], [6.19, -114.99], [5.69, -99.99]],
+   "speed": {
+    "ms": 0.31,
+    "period": "media anual"
+   },
+   "transport": {
+    "text": "Unos 21, 14 y 12 Sv en el Pacífico occidental, central y oriental",
+    "source": "https://en.wikipedia.org/wiki/Equatorial_Counter_Current",
+    "min": 12,
+    "max": 21
+   },
+   "seasons": [
+    {
+     "months": [3, 4, 5],
+     "ms": 0.1,
+     "period": "media de marzo a mayo",
+     "text": "De marzo a mayo afloja: va a un tercio de su velocidad media."
+    },
+    {
+     "months": [8, 9, 10, 11],
+     "ms": 0.43,
+     "period": "media de agosto a noviembre",
+     "text": "De agosto a noviembre va más deprisa que su media."
+    }
+   ],
+   "facts": [
+    {
+     "text": "Va al revés que el viento dominante: fluye hacia el este, entre dos corrientes que van al oeste.",
+     "source": "https://en.wikipedia.org/wiki/Equatorial_Counter_Current"
+    },
+    {
+     "text": "Se refuerza cuando hay El Niño.",
+     "source": "https://en.wikipedia.org/wiki/Equatorial_Counter_Current"
+    }
+   ]
+  },
+  {
+   "id": "leeuwin",
+   "name": "Corriente de Leeuwin",
+   "temperature": "warm",
+   "axis": [[-22.19, 113.74], [-24.08, 112.7], [-25.97, 112.55], [-27.94, 113.16], [-29.91, 114.54], [-32.0, 114.99], [-33.96, 114.68], [-35.03, 115.84], [-35.23, 117.99], [-34.26, 120.87]],
+   "speed": {
+    "ms": 0.44,
+    "period": "media de abril a agosto",
+    "core": {
+     "text": "Unos 1,8 km/h; a menudo alcanza 3,6 km/h",
+     "source": "https://en.wikipedia.org/wiki/Leeuwin_Current"
+    }
+   },
+   "transport": {
+    "text": "3,4 Sv de media a 32° S; 5 Sv en junio y julio",
+    "source": "https://www.per.marine.csiro.au/staff/Ming.Feng/Publications/2003FengJGR.pdf",
+    "min": 3.4,
+    "max": 5
+   },
+   "facts": [
+    {
+     "text": "Lleva agua tropical al sur: gracias a ella hay corales en las islas Abrolhos, inusualmente lejos del ecuador.",
+     "source": "https://en.wikipedia.org/wiki/Leeuwin_Current"
+    },
+    {
+     "text": "Pierde fuerza en los años de El Niño y la gana en los de La Niña.",
+     "source": "https://www.per.marine.csiro.au/staff/Ming.Feng/Publications/2003FengJGR.pdf"
+    }
+   ]
+  },
+  {
+   "id": "noruega",
+   "name": "Corriente de Noruega",
+   "temperature": "warm",
+   "axis": [[61.73, -1.27], [62.15, 1.24], [62.57, 3.75], [64.34, 5.83], [66.34, 6.49], [68.11, 10.63], [69.59, 15.88], [71.16, 17.86]],
+   "speed": {
+    "ms": 0.24,
+    "period": "media anual",
+    "core": {
+     "text": "Supera 3,6 km/h al oeste de las islas Lofoten",
+     "source": "https://doi.org/10.1029/2011JC007078"
+    }
+   },
+   "transport": {
+    "text": "5,1 Sv (corriente atlántica de Noruega, 62° N)",
+    "source": "https://doi.org/10.5194/os-6-901-2010",
+    "min": 5.1,
+    "max": 5.1
+   },
+   "facts": [
+    {
+     "text": "Suaviza el clima de la costa noruega: inviernos menos fríos y veranos más frescos.",
+     "source": "https://en.wikipedia.org/wiki/Norwegian_Current"
+    },
+    {
+     "text": "Trae nutrientes que sostienen una pesca abundante de bacalao, arenque y capelán.",
+     "source": "https://en.wikipedia.org/wiki/Norwegian_Current"
+    }
+   ]
+  },
+  {
+   "id": "somalia",
+   "name": "Corriente de Somalia",
+   "temperature": "mixed",
+   "axis": [[-1.67, 42.0], [0.41, 43.37], [1.41, 44.66], [2.4, 45.96], [4.29, 48.05], [6.27, 49.15], [8.32, 50.29], [9.58, 51.67]],
+   "speed": {
+    "ms": 1.4,
+    "period": "media de junio a agosto",
+    "core": {
+     "text": "Hasta 12,6 km/h en junio",
+     "source": "https://en.wikipedia.org/wiki/Somali_Current"
+    }
+   },
+   "transport": {
+    "text": "37 Sv en septiembre, con el monzón de verano",
+    "source": "https://en.wikipedia.org/wiki/Somali_Current",
+    "min": 37,
+    "max": 37
+   },
+   "seasons": [
+    {
+     "months": [6, 7, 8, 9],
+     "ms": 1.4,
+     "period": "media de junio a agosto",
+     "text": "Ahora, con el monzón de verano, corre hacia el norte."
+    },
+    {
+     "months": [12, 1, 2],
+     "ms": -0.65,
+     "period": "media de diciembre a febrero",
+     "text": "Ahora, con el monzón de invierno, corre hacia el sur: justo al revés que en verano."
+    },
+    {
+     "months": [3, 4, 5, 10, 11],
+     "ms": 0,
+     "period": "",
+     "text": "Estos meses, entre un monzón y otro, está cambiando de sentido."
+    }
+   ],
+   "facts": [
+    {
+     "text": "Cambia de sentido con el monzón: de junio a septiembre corre hacia el norte, y en invierno, hacia el sur.",
+     "source": "https://en.wikipedia.org/wiki/Somali_Current"
+    },
+    {
+     "text": "En verano, el viento hace subir agua fría junto a la costa, algo excepcional en el borde oeste de un océano.",
+     "source": "https://en.wikipedia.org/wiki/Somali_Current"
+    }
+   ]
+  },
+  {
+   "id": "groenlandia-oriental",
+   "name": "Corriente de Groenlandia Oriental",
+   "temperature": "cold",
+   "axis": [[70.0, -17.52], [67.97, -23.74], [66.24, -27.66], [66.01, -30.57], [64.49, -35.36], [62.95, -40.14], [60.93, -41.67], [59.63, -42.89]],
+   "speed": {
+    "ms": 0.29,
+    "period": "media anual",
+    "core": {
+     "text": "Cerca de 0,2 km/h bajo el hielo, en el estrecho de Fram",
+     "source": "https://doi.org/10.5194/tc-5-821-2011"
+    }
+   },
+   "transport": {
+    "text": "Entre 3 y 4 Sv en los 800 metros superiores",
+    "source": "https://en.wikipedia.org/wiki/East_Greenland_Current",
+    "min": 3,
+    "max": 4
+   },
+   "facts": [
+    {
+     "text": "Por el estrecho de Fram, donde nace, salen del Ártico unos 2.400 kilómetros cúbicos de hielo al año.",
+     "source": "https://doi.org/10.1029/2019JC016039"
+    },
+    {
+     "text": "Es una puerta directa entre el Ártico y el Atlántico: lleva hielo y agua poco salada hacia el sur.",
+     "source": "https://en.wikipedia.org/wiki/East_Greenland_Current"
+    }
+   ]
+  }
+ ],
+ "gyres": [
+  {
+   "id": "pacifico-norte",
+   "name": "Giro del Pacífico Norte",
+   "center": [31, -153],
+   "ring": [[11.15, 128.94], [22.27, 120.32], [31.03, 131.19], [35.9, 144.68], [38.0, 165.0], [40.0, -175.0], [41.62, -155.0], [41.48, -136.33], [34.13, -123.71], [24.0, -115.29], [14.12, -124.66], [11.06, -149.94], [10.75, -175.0], [10.75, 154.98], [11.15, 128.94]]
+  },
+  {
+   "id": "atlantico-norte",
+   "name": "Giro del Atlántico Norte",
+   "center": [29, -61],
+   "ring": [[14.84, -40.0], [12.57, -57.6], [19.45, -67.13], [26.54, -76.47], [31.5, -79.0], [36.28, -73.17], [39.61, -60.16], [41.84, -48.5], [44.24, -35.17], [43.96, -18.71], [35.64, -10.05], [27.4, -13.86], [20.21, -20.25], [16.82, -28.49], [14.84, -40.0]]
+  },
+  {
+   "id": "pacifico-sur",
+   "name": "Giro del Pacífico Sur",
+   "center": [-29, -103],
+   "ring": [[-9.93, -90.4], [-7.5, -120.04], [-8.51, -150.19], [-13.07, -175.14], [-17.43, 159.73], [-26.89, 153.67], [-33.53, 153.5], [-40.88, 171.58], [-45.46, -175.61], [-47.5, -150.18], [-47.5, -119.82], [-45.38, -93.96], [-35.93, -75.47], [-21.95, -75.67], [-13.7, -81.64], [-9.93, -90.4]]
+  },
+  {
+   "id": "atlantico-sur",
+   "name": "Giro del Atlántico Sur",
+   "center": [-31, -17],
+   "ring": [[-12.8, -14.66], [-12.0, -32.0], [-21.6, -40.02], [-32.56, -51.49], [-42.17, -52.62], [-43.56, -30.07], [-43.46, -9.43], [-39.14, 9.61], [-29.63, 15.12], [-18.13, 5.21], [-12.8, -14.66]]
+  },
+  {
+   "id": "indico",
+   "name": "Giro del Índico Sur",
+   "center": [-31, 57],
+   "ring": [[-12.47, 95.2], [-11.13, 69.95], [-14.18, 51.53], [-25.0, 47.5], [-31.48, 30.1], [-37.41, 24.49], [-39.13, 40.17], [-43.49, 60.22], [-41.47, 80.51], [-38.25, 101.35], [-28.63, 110.74], [-17.76, 106.49], [-12.47, 95.2]]
+  }
+ ]
+}

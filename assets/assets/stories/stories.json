@@ -1,0 +1,360 @@
+[
+  {
+    "id": "el-nino",
+    "title": "El Niño: el mar que mueve la lluvia",
+    "lens": "anomalia",
+    "asOf": "2026-12-22",
+    "dive": { "lat": 0, "lon": -110, "name": "Pacífico ecuatorial" },
+    "scenes": [
+      {
+        "kicker": "Está pasando ahora",
+        "text": "Esta franja cálida del Pacífico es El Niño. El 10 de diciembre de 2026, los científicos de la NOAA dijeron que ya rivaliza con los más fuertes.",
+        "live": { "key": "nino_anomaly", "text": "Dato de satélite en el centro del Pacífico: {v} respecto a lo normal." },
+        "lat": 0, "lon": -130, "zoom": 1.2, "lens": "anomalia", "seconds": 12,
+        "rings": [{ "lat": 0, "lon": -120, "label": "El Niño" }],
+        "source": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
+      },
+      {
+        "kicker": "Todo empieza en el viento",
+        "text": "Lo normal es que el viento empuje el agua cálida hacia Asia. Cuando ese viento afloja, el calor vuelve hacia América.",
+        "live": null,
+        "lat": 0, "lon": -150, "zoom": 1, "lens": "anomalia", "seconds": 9,
+        "rings": [
+          { "lat": 2, "lon": 160, "label": "En un año normal" },
+          { "lat": 0, "lon": -100, "label": "Con El Niño" }
+        ],
+        "source": "https://oceanservice.noaa.gov/facts/ninonina.html"
+      },
+      {
+        "kicker": "Un nombre de pescadores",
+        "text": "Los pescadores de Sudamérica ya notaban este calor en el siglo XVII. Suele ser mayor hacia diciembre, y por eso lo llamaron El Niño de Navidad.",
+        "live": null,
+        "lat": -8, "lon": -84, "zoom": 3, "lens": "anomalia", "seconds": 10,
+        "rings": [{ "lat": -8, "lon": -80, "label": "Costa de Perú" }],
+        "source": "https://oceanservice.noaa.gov/facts/ninonina.html"
+      },
+      {
+        "kicker": "La lluvia cambia de sitio",
+        "text": "El calor del mar mueve las nubes. En noviembre de 2026 llovió más de lo normal en el centro del Pacífico, y menos en Indonesia.",
+        "live": null,
+        "lat": 0, "lon": 165, "zoom": 1.1, "lens": "anomalia", "seconds": 9,
+        "rings": [
+          { "lat": 0, "lon": -165, "label": "Más lluvia" },
+          { "lat": -4, "lon": 118, "label": "Menos lluvia" }
+        ],
+        "source": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
+      },
+      {
+        "kicker": "¿Y en España?",
+        "text": "La AEMET ha revisado más de setenta años de lluvias. Las más intensas llegan con El Niño y también sin él. Aquí su huella es menos clara.",
+        "live": null,
+        "lat": 39, "lon": -8, "zoom": 2.6, "lens": "anomalia", "seconds": 10,
+        "rings": [],
+        "source": "https://aemetblog.es/2026/12/05/influye-el-nino-en-las-precipitaciones-extremas-en-espana/"
+      },
+      {
+        "kicker": "Verlo venir",
+        "text": "La previsión de diciembre de 2026 es que se debilite a comienzos de 2027. Hubo avisos desde abril, y tiempo para prepararse. Mirar el mar también es cuidar de la gente.",
+        "live": null,
+        "lat": 5, "lon": -120, "zoom": 1, "lens": "anomalia", "seconds": 11,
+        "rings": [],
+        "source": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"
+      }
+    ]
+  },
+  {
+    "id": "golfo",
+    "title": "Un río dentro del mar",
+    "lens": "calor",
+    "asOf": null,
+    "dive": { "lat": 36.2, "lon": -72.8, "name": "Corriente del Golfo" },
+    "scenes": [
+      {
+        "kicker": "Una cinta de agua cálida",
+        "text": "Frente a la costa de Estados Unidos, una cinta de agua cálida avanza por el Atlántico como un río sin orillas. Es la corriente del Golfo.",
+        "live": null,
+        "lat": 35, "lon": -70, "zoom": 2.4, "lens": "calor", "seconds": 9,
+        "rings": [],
+        "source": "https://oceanservice.noaa.gov/facts/gulfstreamspeed.html"
+      },
+      {
+        "kicker": "Síguela con la mirada",
+        "text": "Sube junto a la costa de Florida. Frente a Carolina del Norte gira, se aleja de tierra y cruza el Atlántico hacia el noreste.",
+        "live": null,
+        "lat": 33, "lon": -73, "zoom": 2.6, "lens": "vivo", "seconds": 9,
+        "rings": [
+          { "lat": 27.5, "lon": -79.6, "label": "Florida" },
+          { "lat": 35, "lon": -75.2, "label": "Carolina del Norte" }
+        ],
+        "source": "https://oceanservice.noaa.gov/facts/gulfstreamspeed.html"
+      },
+      {
+        "kicker": "Un mar que empujaba barcos",
+        "text": "En 1513, Ponce de León navegaba frente a Florida y el mar empujaba sus tres barcos una y otra vez. De aquel viaje viene la primera descripción escrita de la corriente.",
+        "live": null,
+        "lat": 28, "lon": -79, "zoom": 5, "lens": "vivo", "seconds": 11,
+        "rings": [{ "lat": 28, "lon": -79.8, "label": "Ponce de León, 1513" }],
+        "source": "https://blogs.loc.gov/maps/2016/01/charting-the-gulf-stream/"
+      },
+      {
+        "kicker": "A paso de corredor",
+        "text": "En sus zonas más rápidas suele rondar los 9 kilómetros por hora, como alguien que corre sin prisa. Más al norte se ensancha y se calma.",
+        "live": { "key": "gulf_speed_kmh", "text": "Su velocidad punta hoy, según el modelo: {v} km/h." },
+        "lat": 31, "lon": -78, "zoom": 3.6, "lens": "vivo", "seconds": 11,
+        "rings": [],
+        "source": "https://oceanservice.noaa.gov/facts/gulfstreamspeed.html"
+      },
+      {
+        "kicker": "Más que todos los ríos",
+        "text": "Suma todos los ríos del planeta, del Ebro al Amazonas. Esta corriente transporta más agua que todos ellos juntos.",
+        "live": null,
+        "lat": 37, "lon": -66, "zoom": 2.2, "lens": "vivo", "seconds": 9,
+        "rings": [],
+        "source": "https://oceanservice.noaa.gov/facts/gulfstreamspeed.html"
+      },
+      {
+        "kicker": "Calor que viaja",
+        "text": "El calor que trae del sur llega hasta Europa y suaviza el clima del oeste del continente. Lo que ocurre en un mar lejano también se nota en casa.",
+        "live": null,
+        "lat": 45, "lon": -32, "zoom": 1.5, "lens": "calor", "seconds": 10,
+        "rings": [{ "lat": 48, "lon": -8, "label": "Oeste de Europa" }],
+        "source": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents3.html"
+      }
+    ]
+  },
+  {
+    "id": "corales",
+    "title": "Cuando el coral se vuelve blanco",
+    "lens": "corales",
+    "asOf": "2026-06-02",
+    "dive": { "lat": -16.45, "lon": 146, "name": "Gran Barrera de Coral" },
+    "scenes": [
+      {
+        "kicker": "Luces bajo el agua",
+        "text": "Estas luces marcan arrecifes de coral junto a Australia. Los construyen animales diminutos que viven pegados unos a otros, por miles.",
+        "live": null,
+        "lat": -17, "lon": 147.5, "zoom": 3.2, "lens": "corales", "seconds": 9,
+        "rings": [],
+        "source": "https://oceanservice.noaa.gov/education/tutorial_corals/coral01_intro.html"
+      },
+      {
+        "kicker": "Un inquilino de colores",
+        "text": "Dentro de la mayoría de los corales que forman arrecifes viven algas muy pequeñas. Les dan alimento y también muchos de sus colores.",
+        "live": null,
+        "lat": 5, "lon": 73.2, "zoom": 4.5, "lens": "corales", "seconds": 9,
+        "rings": [],
+        "source": "https://oceanservice.noaa.gov/education/tutorial_corals/coral02_zooxanthellae.html"
+      },
+      {
+        "kicker": "Blanco por el calor",
+        "text": "Si el agua se calienta demasiado, el coral expulsa sus algas y se queda blanco. Sigue vivo, pero débil. Aquí, las luces pálidas señalan ese calor.",
+        "live": { "key": "reef_stress_pct", "text": "Hoy sufre estrés por calor el {v} % de los puntos de este mapa." },
+        "lat": -3, "lon": 130, "zoom": 1.2, "lens": "corales", "seconds": 12,
+        "rings": [],
+        "source": "https://oceanservice.noaa.gov/facts/coral_bleach.html"
+      },
+      {
+        "kicker": "Un calor de récord",
+        "text": "Entre enero de 2023 y septiembre de 2025, un calor capaz de blanquear corales alcanzó cerca del 84 % de la superficie de arrecifes del mundo.",
+        "live": null,
+        "lat": 0, "lon": 175, "zoom": 1, "lens": "corales", "seconds": 10,
+        "rings": [],
+        "source": "https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php"
+      },
+      {
+        "kicker": "El color puede volver",
+        "text": "En la isla de Santa Cruz, en el Caribe, un coral estaba blanco en octubre de 2023. En marzo de 2024 ya había recuperado su color.",
+        "live": null,
+        "lat": 18, "lon": -68, "zoom": 3, "lens": "corales", "seconds": 9,
+        "rings": [{ "lat": 17.73, "lon": -64.75, "label": "Santa Cruz" }],
+        "source": "https://www.noaa.gov/news-release/noaa-confirms-4th-global-coral-bleaching-event"
+      },
+      {
+        "kicker": "Poco espacio, mucha vida",
+        "text": "Los arrecifes cubren menos del 1 % del fondo del mar y sostienen al menos al 25 % de sus especies. También alimentan y protegen a muchos pueblos de costa.",
+        "live": null,
+        "lat": -17, "lon": 178, "zoom": 3, "lens": "corales", "seconds": 11,
+        "rings": [],
+        "source": "https://www.unep.org/topics/ocean-seas-and-coasts/blue-ecosystems/coral-reefs"
+      }
+    ]
+  },
+  {
+    "id": "bosque-invisible",
+    "title": "El bosque que no se ve",
+    "lens": "vida",
+    "asOf": null,
+    "dive": { "lat": 20.5, "lon": -18.3, "name": "Costa de Mauritania" },
+    "scenes": [
+      {
+        "kicker": "Verde desde el espacio",
+        "text": "En el mar flotan seres tan pequeños que no puedes verlos uno a uno. Juntos cambian el color del agua, y los satélites lo notan. Donde más brilla, más hay.",
+        "live": null,
+        "lat": 5, "lon": -25, "zoom": 1.1, "lens": "vida", "seconds": 11,
+        "rings": [],
+        "source": "https://science.nasa.gov/earth/earth-observatory/what-are-phytoplankton/"
+      },
+      {
+        "kicker": "Un bosque a la deriva",
+        "text": "Se llama fitoplancton y vive de la luz, como las plantas. Absorbe dióxido de carbono a una escala parecida a la de los bosques y demás plantas de tierra.",
+        "live": null,
+        "lat": -44, "lon": -56, "zoom": 2.2, "lens": "vida", "seconds": 11,
+        "rings": [],
+        "source": "https://science.nasa.gov/earth/earth-observatory/what-are-phytoplankton/"
+      },
+      {
+        "kicker": "Abono que sube del fondo",
+        "text": "Al sur de Canarias, el viento aparta el agua de la superficie. Desde abajo sube otra, fría y cargada de nutrientes, y el fitoplancton crece casi todo el año.",
+        "live": null,
+        "lat": 22, "lon": -20, "zoom": 3.5, "lens": "vida", "seconds": 11,
+        "rings": [{ "lat": 20.2, "lon": -17.6, "label": "Costa de Mauritania" }],
+        "source": "https://science.nasa.gov/earth/earth-observatory/perma-blooms-off-mauritania-146684"
+      },
+      {
+        "kicker": "Los desiertos azules",
+        "text": "Lejos de la costa, en el centro de los grandes océanos, llegan pocos nutrientes. El verde casi se apaga y queda un desierto azul.",
+        "live": null,
+        "lat": -26, "lon": -112, "zoom": 1.8, "lens": "vida", "seconds": 9,
+        "rings": [],
+        "source": "https://science.nasa.gov/earth/earth-observatory/what-are-phytoplankton/"
+      },
+      {
+        "kicker": "La mitad del oxígeno",
+        "text": "Cerca de la mitad del oxígeno que se produce en la Tierra sale del océano, sobre todo del plancton. La vida marina consume más o menos esa misma cantidad.",
+        "live": null,
+        "lat": -30, "lon": 20, "zoom": 1, "lens": "vida", "seconds": 11,
+        "rings": [],
+        "source": "https://oceanservice.noaa.gov/facts/ocean-oxygen.html"
+      },
+      {
+        "kicker": "El primer bocado",
+        "text": "De él comen animales minúsculos y peces pequeños, y de ellos, los grandes. Un bosque que no vemos está detrás del pescado que llega a tu mesa.",
+        "live": null,
+        "lat": 43, "lon": -12, "zoom": 2.4, "lens": "vida", "seconds": 10,
+        "rings": [],
+        "source": "https://science.nasa.gov/earth/earth-observatory/what-are-phytoplankton/"
+      }
+    ]
+  },
+  {
+    "id": "cinturon-fuego",
+    "title": "El anillo que nunca se queda quieto",
+    "lens": "fenomenos",
+    "asOf": null,
+    "dive": { "lat": 38.1, "lon": 143.9, "name": "Fosa de Japón" },
+    "scenes": [
+      {
+        "kicker": "El borde del Pacífico",
+        "text": "Alrededor del Pacífico hay un anillo de terremotos y volcanes. Es la zona más activa del mundo, y la llaman Cinturón de Fuego.",
+        "live": { "key": "quakes_count", "text": "Terremotos de magnitud 4,5 o más en el mar, últimos siete días: {v}." },
+        "lat": 12, "lon": -170, "zoom": 1, "lens": "fenomenos", "seconds": 12,
+        "rings": [
+          { "lat": 38, "lon": 143, "label": "Japón" },
+          { "lat": 52, "lon": -172, "label": "Alaska" },
+          { "lat": -20, "lon": -174, "label": "Tonga" }
+        ],
+        "source": "https://www.usgs.gov/faqs/what-ring-fire"
+      },
+      {
+        "kicker": "Al ritmo de tus uñas",
+        "text": "La corteza de la Tierra está partida en placas enormes. En California, dos de ellas se deslizan unos 5 centímetros al año, más o menos lo que crecen tus uñas.",
+        "live": null,
+        "lat": 34, "lon": -124, "zoom": 3, "lens": "vivo", "seconds": 11,
+        "rings": [{ "lat": 35.8, "lon": -120.5, "label": "Falla de San Andrés" }],
+        "source": "https://www.usgs.gov/programs/earthquake-hazards/cool-earthquake-facts"
+      },
+      {
+        "kicker": "Donde el fondo se hunde",
+        "text": "Junto a Japón, el fondo del océano se hunde bajo otra placa. Esa línea oscura es el lugar donde baja. Cuando las dos resbalan de golpe, la Tierra tiembla.",
+        "live": null,
+        "lat": 37.5, "lon": 144.5, "zoom": 4.5, "lens": "vivo", "seconds": 11,
+        "rings": [{ "lat": 37.4, "lon": 143.75, "label": "Fosa de Japón" }],
+        "source": "https://www.usgs.gov/faqs/where-do-earthquakes-occur"
+      },
+      {
+        "kicker": "Ocho de cada diez",
+        "text": "Cerca del 81 % de los terremotos más grandes ocurre en este anillo. El mayor jamás medido fue en Chile, en 1960: magnitud 9,5.",
+        "live": { "key": "quakes_pacific_count", "text": "Terremotos de magnitud 4,5 o más en el Pacífico, últimos siete días: {v}." },
+        "lat": -15, "lon": -115, "zoom": 1.1, "lens": "fenomenos", "seconds": 12,
+        "rings": [{ "lat": -38.14, "lon": -73.41, "label": "Chile, 1960" }],
+        "source": "https://www.usgs.gov/faqs/where-do-earthquakes-occur"
+      },
+      {
+        "kicker": "Una ola que casi no se nota",
+        "text": "Algunos terremotos empujan el agua y nace un tsunami. En alta mar apenas se nota, y puede cruzar el océano tan rápido como un avión.",
+        "live": null,
+        "lat": 15, "lon": -160, "zoom": 1.3, "lens": "vivo", "seconds": 9,
+        "rings": [],
+        "source": "https://www.weather.gov/safety/tsunami-about"
+      },
+      {
+        "kicker": "Alguien está escuchando",
+        "text": "Por eso hay sensores posados en el fondo del mar. Sienten pasar la ola y avisan por satélite. Escuchar al océano da tiempo a quienes viven en la costa.",
+        "live": null,
+        "lat": 12, "lon": -105, "zoom": 1.1, "lens": "vivo", "seconds": 11,
+        "rings": [
+          { "lat": 45.85, "lon": -128.75, "label": "Sensor de tsunamis" },
+          { "lat": -20.61, "lon": -73.39, "label": "Sensor de tsunamis" }
+        ],
+        "source": "https://www.ndbc.noaa.gov/dart/dart.shtml"
+      }
+    ]
+  },
+  {
+    "id": "noche-eterna",
+    "title": "Hacia la noche eterna",
+    "lens": "vivo",
+    "asOf": "2026-04-20",
+    "dive": { "lat": 11.35, "lon": 142.19, "name": "Abismo Challenger" },
+    "scenes": [
+      {
+        "kicker": "El lugar más hondo",
+        "text": "Esa línea oscura en forma de arco es la fosa de las Marianas, en el Pacífico. Guarda el punto más profundo del océano. Vamos hacia allí.",
+        "live": null,
+        "lat": 15, "lon": 143, "zoom": 2.6, "lens": "vivo", "seconds": 9,
+        "rings": [{ "lat": 12.9, "lon": 146.1, "label": "Fosa de las Marianas" }],
+        "source": "https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/"
+      },
+      {
+        "kicker": "Se apaga la luz",
+        "text": "A 200 metros ya casi no queda luz. A partir de 1.000 no llega nada de sol. Bajo ese azul que ves, casi todo el océano está a oscuras.",
+        "live": null,
+        "lat": 10, "lon": 160, "zoom": 1.3, "lens": "vivo", "seconds": 9,
+        "rings": [],
+        "source": "https://oceanservice.noaa.gov/facts/oceanblue.html"
+      },
+      {
+        "kicker": "El peso del agua",
+        "text": "Cada diez metros que bajas, el agua aprieta como otra atmósfera entera. En lo más hondo, la presión es más de mil veces la del aire que respiras.",
+        "live": null,
+        "lat": 12, "lon": 143.5, "zoom": 5, "lens": "vivo", "seconds": 10,
+        "rings": [],
+        "source": "https://oceanservice.noaa.gov/facts/pressure.html"
+      },
+      {
+        "kicker": "Y aun así, un pez",
+        "text": "Al sur de Japón, a 8.336 metros, una cámara grabó un pez caracol. Es el pez más profundo que se ha filmado: hasta en la noche eterna hay vida.",
+        "live": null,
+        "lat": 29.5, "lon": 142, "zoom": 4, "lens": "vivo", "seconds": 11,
+        "rings": [{ "lat": 29.8, "lon": 142.64, "label": "Fosa de Izu-Ogasawara" }],
+        "source": "https://www.nhm.ac.uk/discover/news/2023/april/deepest-ever-fish-filmed-depth-8336-metres.html"
+      },
+      {
+        "kicker": "Casi todo por descubrir",
+        "text": "En abril de 2026, solo el 28,7 % del fondo del mar tenía un mapa detallado. Y del fondo profundo hemos visto de cerca menos del 0,001 %.",
+        "live": null,
+        "lat": 0, "lon": 170, "zoom": 1, "lens": "vivo", "seconds": 10,
+        "rings": [],
+        "source": "https://oceanexplorer.noaa.gov/ocean-fact/explored/"
+      },
+      {
+        "kicker": "El fondo del mundo",
+        "text": "Aquí el agua llega a unos 10.935 metros: el Everest cabría entero. Conocer este lugar es conocer mejor nuestra propia casa. ¿Bajamos?",
+        "live": null,
+        "lat": 11.35, "lon": 142.19, "zoom": 10, "lens": "vivo", "seconds": 9,
+        "rings": [{ "lat": 11.35, "lon": 142.19, "label": "Abismo Challenger" }],
+        "source": "https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/"
+      }
+    ]
+  }
+]

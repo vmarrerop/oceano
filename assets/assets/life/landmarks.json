@@ -1,0 +1,20 @@
+[
+ {"depth": 10, "title": "El agua ya aprieta el doble", "text": "Cada 10 metros que bajas, el agua pesa sobre ti como toda la atmósfera otra vez.", "source": "https://oceanservice.noaa.gov/facts/pressure.html"},
+ {"depth": 40, "title": "Límite del buceo recreativo", "text": "Hasta aquí bajan los buceadores aficionados con título. Más abajo hace falta formación especial.", "source": "https://en.wikipedia.org/wiki/Scuba_diving"},
+ {"depth": 200, "title": "Empieza la penumbra", "text": "Todavía llega algo de sol, pero ya no es suficiente para que vivan las plantas y las algas.", "source": "https://oceanservice.noaa.gov/facts/light_travel.html"},
+ {"depth": 253, "title": "Récord humano a pulmón", "text": "Herbert Nitsch bajó a 253,2 m sin botellas, solo con el aire de sus pulmones, el 6 de junio de 2012.", "source": "https://en.wikipedia.org/wiki/Herbert_Nitsch"},
+ {"depth": 330, "title": "La torre Eiffel, boca abajo", "text": "Mide 330 m. En 2014 Ahmed Gabr declaró 332 m con botellas, un récord que hoy está en duda.", "source": "https://es.wikipedia.org/wiki/Torre_Eiffel", "more": ["https://en.wikipedia.org/wiki/Scuba_diving"]},
+ {"depth": 564, "title": "Récord de un pingüino emperador", "text": "En 1994 uno bajó hasta aquí y volvió: casi 22 minutos sin respirar.", "source": "https://en.wikipedia.org/wiki/Emperor_penguin"},
+ {"depth": 828, "title": "El Burj Khalifa, boca abajo", "text": "El edificio más alto del mundo, en Dubái, cabría entero desde la superficie hasta aquí.", "source": "https://es.wikipedia.org/wiki/Burj_Khalifa"},
+ {"depth": 1000, "title": "Oscuridad total", "text": "Ni un rayo de sol pasa de aquí. La única luz que verás la fabrican los animales.", "source": "https://oceanservice.noaa.gov/facts/light_travel.html", "more": ["https://www.noaa.gov/jetstream/ocean/layers-of-ocean"]},
+ {"depth": 2250, "title": "Hasta aquí caza el cachalote", "text": "Baja más de 2 km y aguanta hasta dos horas para buscar calamares en la oscuridad.", "source": "https://en.wikipedia.org/wiki/Sperm_whale"},
+ {"depth": 2992, "title": "El mamífero que más hondo bucea", "text": "Un zifio de Cuvier llegó hasta aquí en 2014, frente a la costa de California.", "source": "https://en.wikipedia.org/wiki/Cuvier%27s_beaked_whale"},
+ {"depth": 3682, "title": "Profundidad media del océano", "text": "Si todo el fondo del mar fuera liso, estaría a esta profundidad.", "source": "https://oceanservice.noaa.gov/facts/oceandepth.html"},
+ {"depth": 3800, "title": "Los restos del Titanic", "text": "Descansan aquí, a unos 600 km de la costa de Terranova, en Canadá.", "source": "https://en.wikipedia.org/wiki/Wreck_of_the_Titanic"},
+ {"depth": 5109, "title": "El punto más hondo del Mediterráneo", "text": "La fosa Calipso, frente a Grecia. Se midió con precisión al bajar el 10 de febrero de 2020.", "source": "https://en.wikipedia.org/wiki/Calypso_Deep"},
+ {"depth": 6000, "title": "Empieza la zona de las fosas", "text": "Por debajo quedan casi solo las fosas: grietas enormes que bajan hasta casi 11.000 metros.", "source": "https://www.noaa.gov/jetstream/ocean/layers-of-ocean"},
+ {"depth": 6890, "title": "El barco hundido más profundo", "text": "El USS Samuel B. Roberts, hundido en la Segunda Guerra Mundial y hallado en junio de 2022.", "source": "https://en.wikipedia.org/wiki/USS_Samuel_B._Roberts_(DE-413)"},
+ {"depth": 8336, "title": "El pez más profundo jamás filmado", "text": "Un pez caracol, grabado en una fosa al sur de Japón. Se anunció en abril de 2023.", "source": "https://www.uwa.edu.au/news/article/2023/april/scientists-break-new-record-after-finding-worlds-deepest-fish"},
+ {"depth": 8849, "title": "El Everest, boca abajo", "text": "La montaña más alta del mundo cabría entera, y aún sobrarían más de 2 km de agua.", "source": "https://es.wikipedia.org/wiki/Monte_Everest"},
+ {"depth": 10935, "title": "Abismo Challenger: el fondo del mundo", "text": "El punto más hondo del océano. Las primeras personas llegaron en enero de 1960.", "source": "https://en.wikipedia.org/wiki/Challenger_Deep"}
+]

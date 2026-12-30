@@ -1,0 +1,110 @@
+[
+ {
+  "id": "gran-barrera",
+  "name": "Gran Barrera de Coral",
+  "west": 144.64999999999998,
+  "east": 147.25,
+  "south": -17.84169,
+  "north": -15.35023,
+  "cover": 0.0338
+ },
+ {
+  "id": "mar-rojo",
+  "name": "Mar Rojo",
+  "west": 33.2,
+  "east": 35.0,
+  "south": 26.79953,
+  "north": 28.39466,
+  "cover": 0.063
+ },
+ {
+  "id": "belice",
+  "name": "Arrecife de Belice",
+  "west": -88.80000000000001,
+  "east": -87.0,
+  "south": 16.43874,
+  "north": 18.15725,
+  "cover": 0.0732
+ },
+ {
+  "id": "maldivas",
+  "name": "Atolones de Maldivas",
+  "west": 72.10000000000001,
+  "east": 74.3,
+  "south": 3.10225,
+  "north": 5.29621,
+  "cover": 0.0508
+ },
+ {
+  "id": "raja-ampat",
+  "name": "Raja Ampat",
+  "west": 129.7,
+  "east": 131.5,
+  "south": -1.44985,
+  "north": 0.34999,
+  "cover": 0.0593
+ },
+ {
+  "id": "tuamotu",
+  "name": "Atolones de Tuamotu",
+  "west": -148.9,
+  "east": -146.29999999999998,
+  "south": -16.4507,
+  "north": -13.94184,
+  "cover": 0.0276
+ },
+ {
+  "id": "florida",
+  "name": "Arrecifes de Florida",
+  "west": -82.2,
+  "east": -80.2,
+  "south": 23.83857,
+  "north": 25.6548,
+  "cover": 0.0889
+ },
+ {
+  "id": "jardines-reina",
+  "name": "Jardines de la Reina",
+  "west": -79.80000000000001,
+  "east": -78.0,
+  "south": 19.95634,
+  "north": 21.63897,
+  "cover": 0.3351
+ },
+ {
+  "id": "nueva-caledonia",
+  "name": "Laguna de Nueva Caledonia",
+  "west": 165.5,
+  "east": 167.7,
+  "south": -23.41324,
+  "north": -21.37932,
+  "cover": 0.0613
+ },
+ {
+  "id": "ningaloo",
+  "name": "Arrecife de Ningaloo",
+  "west": 112.9,
+  "east": 114.5,
+  "south": -23.33657,
+  "north": -21.85947,
+  "cover": 0.048
+ },
+ {
+  "id": "tubbataha",
+  "name": "Tubbataha",
+  "west": 119.5,
+  "east": 120.30000000000001,
+  "south": 8.50461,
+  "north": 9.29497,
+  "cover": 0.0098
+ },
+ {
+  "id": "fiyi",
+  "name": "Gran Arrecife de Fiyi",
+  "west": 178.2,
+  "east": 179.8,
+  "south": -17.26551,
+  "north": -15.73144,
+  "cover": 0.0869
+ }
+]

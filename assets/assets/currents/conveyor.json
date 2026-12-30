@@ -1,0 +1,156 @@
+{
+ "branches": [
+  {
+   "id": "superficie",
+   "label": "Agua cálida, en superficie",
+   "deep": false,
+   "verified": true,
+   "ms": 0.33,
+   "path": [[-30.0, 8.0], [-24.0, -2.0], [-16.0, -14.0], [-10.0, -26.0], [-4.5, -34.5], [1.0, -45.0], [6.0, -52.0], [11.5, -60.0], [14.5, -68.0], [17.5, -78.0], [21.3, -85.6], [24.2, -82.5], [25.5, -79.9], [27.51, -79.62], [29.48, -79.96], [31.5, -79.2], [32.73, -76.98], [34.33, -75.38], [35.71, -74.1], [37.11, -72.07], [37.88, -68.96], [38.05, -65.96], [39.07, -62.08], [39.79, -58.13], [39.51, -53.88], [39.31, -50.83], [41.32, -49.75], [42.52, -46.6], [45.76, -43.39], [48.88, -42.04], [50.33, -40.27], [50.54, -35.5], [51.89, -30.64], [53.71, -25.74], [55.16, -19.11], [56.89, -12.74], [58.66, -8.02], [60.28, -4.48], [62.15, 1.24], [62.57, 3.75], [64.34, 5.83], [66.34, 6.49], [68.11, 10.63], [69.59, 15.88], [71.16, 17.86], [74.0, 15.0]]
+  },
+  {
+   "id": "fondo-atlantico",
+   "label": "Agua fría, a unos 2.200 m",
+   "deep": true,
+   "verified": true,
+   "ms": 0.06,
+   "path": [[57.86, -54.01], [54.7, -53.24], [51.72, -50.22], [48.5, -46.5], [44.04, -46.25], [42.12, -50.88], [40.88, -58.17], [39.43, -66.46], [36.79, -73.75], [32.07, -76.72], [28.49, -76.53], [26.11, -76.81], [21.16, -70.58], [17.84, -62.13], [10.91, -56.9], [5.7, -48.94], [0.75, -43.0], [-3.37, -35.97], [-8.05, -33.6], [-13.86, -37.39], [-20.45, -37.55], [-27.48, -43.28], [-35.35, -50.4]]
+  },
+  {
+   "id": "resto-mundo",
+   "label": "Esquema",
+   "deep": true,
+   "verified": false,
+   "ms": 0.06,
+   "path": [[-35.35, -50.4], [-45, -40], [-52, -15], [-54, 20], [-55, 60], [-56, 100], [-58, 140], [-60, 175], [-45, -172], [-25, -170], [0, -172], [20, -175], [38, -178]]
+  },
+  {
+   "id": "rama-indico",
+   "label": "Esquema",
+   "deep": true,
+   "verified": false,
+   "ms": 0.06,
+   "path": [[-55, 60], [-42, 62], [-25, 58], [-8, 58], [5, 62]]
+  }
+ ],
+ "sinking": [
+  {
+   "name": "Mares Nórdicos",
+   "at": [72, 0]
+  },
+  {
+   "name": "Mar de Irminger",
+   "at": [61, -36]
+  },
+  {
+   "name": "Mar del Labrador",
+   "at": [57.5, -53],
+   "minor": true
+  }
+ ],
+ "story": {
+  "id": "cinta-profunda",
+  "title": "La cinta profunda",
+  "lens": "vivo",
+  "asOf": null,
+  "dive": {
+   "lat": 61,
+   "lon": -36,
+   "name": "Mar de Irminger, donde el agua se hunde"
+  },
+  "scenes": [
+   {
+    "kicker": "Bajo las olas",
+    "text": "El mar también se mueve por dentro. Agua cálida que va por arriba y agua fría que vuelve por el fondo, como en una cinta lentísima.",
+    "lat": 10,
+    "lon": -35,
+    "zoom": 1,
+    "lens": "vivo",
+    "seconds": 10,
+    "source": "https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor2.html",
+    "show": []
+   },
+   {
+    "kicker": "La ida, por arriba",
+    "text": "El agua cálida cruza el ecuador, pasa frente a Florida y llega hasta Noruega.",
+    "lat": 28,
+    "lon": -42,
+    "zoom": 1.05,
+    "lens": "vivo",
+    "seconds": 11,
+    "source": "https://erddap.aoml.noaa.gov/gdp/erddap/info/drifter_monthlymeans/index.html",
+    "show": ["superficie"]
+   },
+   {
+    "kicker": "Donde el agua se hunde",
+    "text": "Al llegar al norte se enfría, gana sal al formarse hielo, pesa más y se hunde. Casi todo ocurre entre Groenlandia y Escocia.",
+    "lat": 62,
+    "lon": -22,
+    "zoom": 2.3,
+    "lens": "vivo",
+    "seconds": 11,
+    "source": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/",
+    "show": ["superficie"],
+    "sinks": true
+   },
+   {
+    "kicker": "La vuelta, por el fondo",
+    "text": "A unos 2.200 metros, el agua fría regresa hacia el sur. Avanza a pocos centímetros por segundo.",
+    "lat": 14,
+    "lon": -48,
+    "zoom": 1.1,
+    "lens": "vivo",
+    "seconds": 11,
+    "source": "https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor2.html",
+    "show": ["superficie", "fondo-atlantico"],
+    "sinks": true
+   },
+   {
+    "kicker": "Por el resto del planeta",
+    "text": "Después se mezcla y se reparte por el Índico y el Pacífico. La línea de puntos es un esquema, sin comprobar con datos. La vuelta completa puede llevar unos mil años.",
+    "lat": -38,
+    "lon": 60,
+    "zoom": 1,
+    "lens": "vivo",
+    "seconds": 13,
+    "source": "https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor2.html",
+    "show": ["superficie", "fondo-atlantico", "resto-mundo", "rama-indico"]
+   },
+   {
+    "kicker": "Cuánta agua mueve",
+    "text": "A la altura de Florida, esta circulación mueve unas 16 veces el agua de todos los ríos del mundo juntos. Lo midieron sensores fondeados entre 2004 y 2008.",
+    "lat": 26.5,
+    "lon": -50,
+    "zoom": 1.3,
+    "lens": "vivo",
+    "seconds": 11,
+    "source": "https://doi.org/10.1175/2010JCLI3389.1",
+    "show": ["superficie", "fondo-atlantico"],
+    "sinks": true
+   },
+   {
+    "kicker": "Está perdiendo fuerza",
+    "text": "Las medidas de 2004 a 2023 muestran que se debilita, y es muy probable que siga así este siglo. El IPCC no espera, con confianza media, un colapso brusco antes de 2100.",
+    "lat": 40,
+    "lon": -38,
+    "zoom": 1.3,
+    "lens": "vivo",
+    "seconds": 13,
+    "source": "https://doi.org/10.1029/2025GL115055",
+    "show": ["superficie", "fondo-atlantico"],
+    "sinks": true
+   },
+   {
+    "kicker": "Lo que no se parará",
+    "text": "Aunque esta circulación se detuviera, la corriente del Golfo no desaparecería: también la mueve el viento.",
+    "lat": 36,
+    "lon": -62,
+    "zoom": 1.9,
+    "lens": "vivo",
+    "seconds": 10,
+    "source": "https://www.ipcc.ch/report/ar6/wg1/downloads/faqs/IPCC_AR6_WGI_FAQ_Chapter_09.pdf",
+    "show": ["superficie"]
+   }
+  ]
+ }
+}
