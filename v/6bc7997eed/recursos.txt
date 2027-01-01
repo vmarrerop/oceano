@@ -4091,7 +4091,6 @@ assets/assets/wiki/covers/robots.webp
 assets/assets/wiki/covers/satelites.webp
 assets/assets/wiki/covers/tsunami.webp
 assets/fonts/MaterialIcons-Regular.otf
-assets/fonts/fallback/Roboto-Regular.ttf
 assets/shaders/coral.frag
 assets/shaders/descent.frag
 assets/shaders/dive.frag
