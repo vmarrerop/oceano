@@ -4,7 +4,7 @@
 'use strict';
 
 const FONDO = '#03060D', TINTA = '#E8F1F5', AGUA = '124,245,255';
-const ENTRA = 1.5, ESPERA = 1.65, SALE = 1, FUNDE = 0.45; // segundos; con movimiento reducido, solo el fundido
+const ENTRA = 1.5, ESPERA = 3.2, SALE = 1, FUNDE = 0.45; // segundos, y en ESPERA da tiempo a leer la frase (entrada.js); con movimiento reducido, solo el fundido
 // Cómo llega el globo de la app (lib/globe/globe_view.dart): desde un 14 % más pequeño, y en cuánto. El aviso tarda algo.
 const LEJOS = 0.14, LLEGA = 1.6, TARDA = 0.04;
 const RESPLANDOR = [[15, 0.012], [12, 0.016], [9.5, 0.02], [7.5, 0.026], [5.8, 0.034], [4.4, 0.045], [3.2, 0.06], [2.2, 0.08]]; // grosor y fuerza
@@ -123,6 +123,7 @@ onmessage = ({ data }) => {
     } catch (e) { falla(e); }
   } else if (data.listo) {
     listo = true; if (data.globo?.length === 3 && data.globo.every(Number.isFinite) && data.globo[2] > 0) globo = data.globo;
+    if (data.w) mide = data;
   } else if (data === 'prisa') prisa = true;
   else if (data.w) mide = data; // se cambia al pintar: cambiar el tamaño borra el lienzo
 };
