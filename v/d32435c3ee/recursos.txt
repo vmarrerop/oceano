@@ -89,6 +89,9 @@ assets/assets/eras/t460.webp
 assets/assets/eras/t510.webp
 assets/assets/eras/t540.webp
 assets/assets/eras/t690.webp
+assets/assets/home/coral.webp
+assets/assets/home/permico.webp
+assets/assets/home/tiburon.webp
 assets/assets/ice/1979-09.webp
 assets/assets/ice/1980-09.webp
 assets/assets/ice/1981-09.webp
