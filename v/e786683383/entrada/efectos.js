@@ -29,7 +29,7 @@
       mira();
     });
     const globo = programas.filter(({ n }) => n), agua = programas.filter(({ n }) => !n);
-    // Con pocos núcleos, por turnos: los tres a la vez dejan al pez sin procesador.
+    // Con pocos núcleos, por turnos: los tres a la vez dejan a las letras sin procesador.
     const juntos = navigator.hardwareConcurrency > 6 && [lanza(globo), lanza(agua)];
     await hecho(juntos ? juntos[0] : lanza(globo)); postMessage('globo');
     await hecho(juntos ? juntos[1] : lanza(agua));

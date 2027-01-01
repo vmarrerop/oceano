@@ -1,4 +1,4 @@
-// Arranca la entrada de Deriva antes que la app, y es lo único de ella que la app conoce: `window.deriva`.
+// Arranca la entrada de Nautila antes que la app, y es lo único de ella que la app conoce: `window.nautila`.
 'use strict';
 (() => {
   const yo = document.currentScript.src, aqui = (f) => new URL(f, yo);
@@ -7,16 +7,16 @@
   const quieta = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let pintor, listo = false, abierta = false, tarde;
 
-  window.deriva = {
-    sale, // el pez ya está en pantalla, o no va a estarlo: la app puede arrancar
+  window.nautila = {
+    sale, // la animación ya está en pantalla, o no va a estarlo: la app puede arrancar
     globo, // el efecto del globo está preparado, o no va a estarlo
     agua, // los de la inmersión y la bajada, igual
-    abre, // la luz empieza a abrirse sobre el globo
-    listo() { // la app: todo está pintado y se mueve bien
+    abre, // la línea empieza a curvarse hacia el globo
+    listo(x, y, radio) { // la app: todo está pintado y se mueve bien, y el planeta de la portada va ahí
       if (listo) return;
       listo = true; clearTimeout(tarde); aviso.remove();
       if (!pintor) return sencilla();
-      pintor.postMessage('listo');
+      pintor.postMessage({ listo: true, globo: [x, y, radio] });
       setTimeout(() => { if (!abierta) rinde(); }, 4000); // si no llegó a pintar, nadie se queda a oscuras
     },
   };
@@ -31,8 +31,8 @@
   // encuentra hechos; en otro navegador se compilarían dos veces.
   const sinEfectos = () => { globoYa(); aguaYa(); };
   sale.then(() => {
-    // La app monta el globo algo después de saberlo, y eso para la gráfica un instante: que pille al pez ya quieto.
-    const sinPrisa = performance.now() + (quieta ? 0 : 1900);
+    // La app monta el globo algo después de saberlo, y eso para la gráfica un instante: que pille a las letras ya puestas.
+    const sinPrisa = performance.now() + (quieta ? 0 : 1500);
     try {
       if (!chromium) throw 0;
       const w = new Worker(aqui('efectos.js')); let callado = setTimeout(sinEfectos, 5000); // si no llega, sin él
@@ -41,19 +41,19 @@
         if (data !== 'compila') setTimeout(globoYa, sinPrisa - performance.now());
       };
       w.onerror = sinEfectos;
-    } catch { setTimeout(sinEfectos, sinPrisa - performance.now()); } // los compilará la app, de golpe: con el pez quieto
+    } catch { setTimeout(sinEfectos, sinPrisa - performance.now()); } // los compilará la app, de golpe: con las letras ya puestas
   });
 
   // --- La capa que tapa la app hasta que se abre.
   const capa = document.createElement('div'), lienzo = document.createElement('canvas'), aviso = document.createElement('p');
-  capa.id = 'entrada'; capa.setAttribute('role', 'status'); capa.setAttribute('aria-label', 'Deriva se está preparando');
+  capa.id = 'entrada'; capa.setAttribute('role', 'status'); capa.setAttribute('aria-label', 'Nautila se está preparando');
   capa.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#03060D;overflow:hidden;touch-action:none;cursor:default';
   lienzo.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
   aviso.style.cssText = 'position:absolute;left:24px;right:24px;bottom:max(32px,env(safe-area-inset-bottom));margin:0;text-align:center;font:15px/1.5 system-ui,sans-serif;color:#9DB2C1';
   capa.append(lienzo); document.documentElement.append(capa);
   tarde = setTimeout(() => { aviso.textContent = 'Está tardando más de lo normal. Si no avanza, comprueba la conexión y recarga la página.'; capa.append(aviso); }, 20000);
 
-  // Un toque o una tecla dan prisa al pez; no llegan a la app, que aún no está.
+  // Un toque o una tecla dan prisa a las letras; no llegan a la app, que aún no está.
   const teclas = ['keydown', 'keyup', 'pointerdown', 'pointermove', 'pointerup', 'wheel', 'touchstart', 'touchmove', 'touchend'];
   const frena = (e) => { e.stopImmediatePropagation(); if (e.type === 'pointerdown' || (e.type === 'keydown' && !e.ctrlKey && !e.metaKey && !e.altKey)) pintor?.postMessage('prisa'); };
   for (const t of teclas) addEventListener(t, frena, { capture: true, passive: true });
@@ -64,20 +64,21 @@
 
   function abrir() {
     if (abierta) return;
-    abierta = true; capa.style.pointerEvents = 'none'; capa.style.background = 'none'; capa.removeAttribute('role');
-    for (const t of teclas) removeEventListener(t, frena, { capture: true });
-    abreYa(); setTimeout(quita, 4000); // la abertura dura uno y pico; por si se atasca
+    abierta = true; capa.style.background = 'none'; capa.removeAttribute('role');
+    if (quieta || !pintor) suelta(); else setTimeout(suelta, 800); // hasta entonces el globo no se ve: un toque caería a ciegas
+    abreYa(); setTimeout(quita, 4000); // la salida dura un segundo; por si se atasca
   }
-  function quita() { abrir(); removeEventListener('resize', cambia); capa.remove(); pintor?.terminate(); pintor = null; }
+  function suelta() { capa.style.pointerEvents = 'none'; for (const t of teclas) removeEventListener(t, frena, { capture: true }); }
+  function quita() { abrir(); suelta(); removeEventListener('resize', cambia); capa.remove(); pintor?.terminate(); pintor = null; }
 
   function rinde() { saleYa(); pintor?.terminate(); pintor = null; sencilla(); }
 
-  // Sin lienzo en otro hilo o sin WebGL 2 no hay pez: el nombre, y un fundido.
+  // Sin lienzo en otro hilo no hay animación: el nombre, y un fundido.
   let nombre;
   function sencilla() {
     if (!nombre) {
-      lienzo.remove(); nombre = document.createElement('div'); nombre.textContent = 'Deriva';
-      nombre.style.cssText = 'position:absolute;inset:0;display:grid;place-items:center;font:300 min(20vw,110px) Fraunces,Georgia,serif;letter-spacing:-.02em;color:#E8F1F5;text-shadow:0 0 28px #7CF5FF66'; capa.append(nombre);
+      lienzo.remove(); nombre = document.createElement('div'); nombre.textContent = 'NAUTILA';
+      nombre.style.cssText = 'position:absolute;inset:0;display:grid;place-items:center;font:200 min(13vw,104px) Manrope,"Segoe UI",system-ui,sans-serif;letter-spacing:.12em;color:#E8F1F5'; capa.append(nombre);
     }
     if (listo) { capa.style.transition = 'opacity .5s'; capa.style.opacity = 0; nombre.style.background = '#03060D'; abrir(); setTimeout(quita, 550); }
   }
