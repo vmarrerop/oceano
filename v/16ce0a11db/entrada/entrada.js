@@ -16,7 +16,7 @@
       if (listo) return;
       listo = true; clearTimeout(tarde); aviso.remove();
       if (!pintor) return sencilla();
-      pintor.postMessage({ listo: true, globo: [x, y, radio] });
+      pintor.postMessage({ listo: true, globo: [x, y, radio], ...mide() }); // con la medida de ahora: la del planeta es de ahora
       setTimeout(() => { if (!abierta) rinde(); }, 4000); // si no llegó a pintar, nadie se queda a oscuras
     },
   };
@@ -58,9 +58,10 @@
   const frena = (e) => { e.stopImmediatePropagation(); if (e.type === 'pointerdown' || (e.type === 'keydown' && !e.ctrlKey && !e.metaKey && !e.altKey)) pintor?.postMessage('prisa'); };
   for (const t of teclas) addEventListener(t, frena, { capture: true, passive: true });
 
-  const mide = () => ({ w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1 });
-  const cambia = () => pintor?.postMessage(mide());
-  addEventListener('resize', cambia);
+  // Lo que mide la capa, no la ventana: no todos los móviles avisan con `resize` cuando cambia el ancho de la página.
+  const mide = () => ({ w: capa.clientWidth || innerWidth, h: capa.clientHeight || innerHeight, dpr: devicePixelRatio || 1 });
+  const vigia = new ResizeObserver(() => pintor?.postMessage(mide()));
+  vigia.observe(capa);
 
   function abrir() {
     if (abierta) return;
@@ -69,7 +70,7 @@
     abreYa(); setTimeout(quita, 4000); // la salida dura un segundo; por si se atasca
   }
   function suelta() { capa.style.pointerEvents = 'none'; for (const t of teclas) removeEventListener(t, frena, { capture: true }); }
-  function quita() { abrir(); suelta(); removeEventListener('resize', cambia); capa.remove(); pintor?.terminate(); pintor = null; }
+  function quita() { abrir(); suelta(); vigia.disconnect(); capa.remove(); pintor?.terminate(); pintor = null; }
 
   function rinde() { saleYa(); pintor?.terminate(); pintor = null; sencilla(); }
 

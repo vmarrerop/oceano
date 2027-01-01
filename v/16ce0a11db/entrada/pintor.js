@@ -123,6 +123,7 @@ onmessage = ({ data }) => {
     } catch (e) { falla(e); }
   } else if (data.listo) {
     listo = true; if (data.globo?.length === 3 && data.globo.every(Number.isFinite) && data.globo[2] > 0) globo = data.globo;
+    if (data.w) mide = data;
   } else if (data === 'prisa') prisa = true;
   else if (data.w) mide = data; // se cambia al pintar: cambiar el tamaño borra el lienzo
 };

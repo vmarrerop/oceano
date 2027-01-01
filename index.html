@@ -5,7 +5,9 @@
   <base href="/oceano/">
 
   <meta charset="UTF-8">
-  <!-- Sin `viewport`: Flutter pone el suyo y avisa en consola si ya hay uno. -->
+  <!-- El mismo que pone Flutter, que lo cambia por el suyo al arrancar y en desarrollo lo avisa. Hace falta desde el principio:
+       sin él, un móvil mide la página a 980 de ancho hasta entonces, y la entrada se pinta con esa medida. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="description" content="Un globo terráqueo para explorar el océano: temperatura, olas, corrientes y vida marina.">
   <meta name="theme-color" content="#03060D">
   <meta name="referrer" content="no-referrer">
@@ -18,17 +20,17 @@
 
   <title>Nautila</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="preload" href="v/7d77858416/main.dart.js" as="script">
+  <link rel="preload" href="v/16ce0a11db/main.dart.js" as="script">
   <style>
     html, body { margin: 0; background: #03060D; }
   </style>
 </head>
 <body>
   <!-- Va antes que la app a propósito: la entrada se ve mientras la app carga. -->
-  <script src="v/7d77858416/entrada/entrada.js"></script>
+  <script src="v/16ce0a11db/entrada/entrada.js"></script>
   <script>
     // La app espera a que las letras estén en pantalla: arrancando los dos a la vez, en un equipo modesto tardaban en salir.
-    Promise.resolve(window.nautila?.sale).then(() => document.body.append(Object.assign(document.createElement('script'), { src: "v/7d77858416/flutter_bootstrap.js" })));
+    Promise.resolve(window.nautila?.sale).then(() => document.body.append(Object.assign(document.createElement('script'), { src: "v/16ce0a11db/flutter_bootstrap.js" })));
   </script>
 </body>
 </html>
