@@ -39,7 +39,7 @@ const LINEA = (() => { // cada letra, en puntos [x, y, u]: u es cuánto trazo se
 })();
 
 let g, W = 1, H = 1, d = 1; // el lienzo, y su tamaño en píxeles de la página
-let globo = null; // [x, y, radio] del planeta en la portada; sin él, uno en el centro
+let globo = null; // [x, y, radio] del planeta que se va a ver; sin él, uno en el centro
 let quieta = false, listo = false, prisa = false, muerta = false, mide = null;
 let reloj = 0, salida = -1, antes = 0;
 
