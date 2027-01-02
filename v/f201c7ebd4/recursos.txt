@@ -4104,3 +4104,4 @@ assets/shaders/eras_sky.frag
 assets/shaders/globe.frag
 assets/shaders/ink_sparkle.frag
 assets/shaders/stretch_effect.frag
+assets/web/icons/Icon-192.png
