@@ -20,17 +20,17 @@
 
   <title>Nautila</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="preload" href="v/f201c7ebd4/main.dart.js" as="script">
+  <link rel="preload" href="v/f269c59f50/main.dart.js" as="script">
   <style>
     html, body { margin: 0; background: #03060D; }
   </style>
 </head>
 <body>
   <!-- Va antes que la app a propósito: la entrada se ve mientras la app carga. -->
-  <script src="v/f201c7ebd4/entrada/entrada.js?v=nautila-1"></script>
+  <script src="v/f269c59f50/entrada/entrada.js?v=nautila-1"></script>
   <script>
     // La app espera a que las letras estén en pantalla: arrancando los dos a la vez, en un equipo modesto tardaban en salir.
-    Promise.resolve(window.nautila?.sale).then(() => document.body.append(Object.assign(document.createElement('script'), { src: "v/f201c7ebd4/flutter_bootstrap.js" })));
+    Promise.resolve(window.nautila?.sale).then(() => document.body.append(Object.assign(document.createElement('script'), { src: "v/f269c59f50/flutter_bootstrap.js" })));
   </script>
 </body>
 </html>
